@@ -4,33 +4,31 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="t0mのホームページ。自己紹介と、学校行事や生徒会活動のために作ったWebツールのポータルです。" />
+    <meta name="description" content="t0mのホームページ。自己紹介と、行事やイベントのために作ったWebツールのポータルです。" />
     <link rel="icon" href="data:," />
     <title>t0mのホームページ</title>
     <style>
       :root {
         color-scheme: light dark;
-        --bg: #ffffff;
-        --bg-grouped: #f5f5f7;
+        --bg: #f2f2f7;
         --card: #ffffff;
-        --label: #1d1d1f;
-        --label-2: #6e6e73;
-        --separator: #d2d2d7;
-        --accent: #0071e3;
-        --accent-pressed: #0060c9;
+        --label: #000000;
+        --label-2: rgba(60, 60, 67, 0.6);
+        --separator: rgba(60, 60, 67, 0.12);
+        --fill: rgba(120, 120, 128, 0.12);
         --chevron: #c7c7cc;
+        --accent: #007aff;
       }
       @media (prefers-color-scheme: dark) {
         :root {
           --bg: #000000;
-          --bg-grouped: #1c1c1e;
           --card: #1c1c1e;
-          --label: #f5f5f7;
-          --label-2: #a1a1a6;
-          --separator: #38383a;
-          --accent: #2997ff;
-          --accent-pressed: #409cff;
+          --label: #ffffff;
+          --label-2: rgba(235, 235, 245, 0.6);
+          --separator: rgba(84, 84, 88, 0.65);
+          --fill: rgba(120, 120, 128, 0.24);
           --chevron: #48484a;
+          --accent: #0a84ff;
         }
       }
       * { box-sizing: border-box; }
@@ -40,125 +38,99 @@
         background: var(--bg);
         color: var(--label);
         font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Noto Sans JP", sans-serif;
-        line-height: 1.6;
+        line-height: 1.5;
         -webkit-font-smoothing: antialiased;
       }
       .wrap {
-        max-width: 720px;
+        max-width: 680px;
         margin: 0 auto;
-        padding: 0 20px;
+        padding: 28px 16px 0;
       }
 
-      /* ---------- Profile ---------- */
-      .profile {
-        padding: 56px 0 8px;
-      }
-      .profile .name {
-        font-size: 40px;
+      /* ---------- 見出し ---------- */
+      h1 {
+        font-size: 34px;
         font-weight: 700;
-        letter-spacing: -0.01em;
-        line-height: 1.15;
-        margin: 0 0 6px;
+        line-height: 1.2;
+        margin: 0 0 2px;
       }
-      .profile .role {
+      .role {
         font-size: 17px;
         color: var(--label-2);
         margin: 0 0 20px;
       }
-      .profile .bio {
-        font-size: 17px;
-        margin: 0;
-        max-width: 34em;
-      }
-      .tags {
-        list-style: none;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin: 24px 0 0;
-        padding: 0;
-      }
-      .tags li {
-        font-size: 14px;
-        font-weight: 500;
-        color: var(--label);
-        background: var(--bg-grouped);
-        border-radius: 999px;
-        padding: 6px 14px;
-      }
-      @media (prefers-color-scheme: dark) {
-        .tags li { background: var(--bg-grouped); }
-      }
-
-      /* ---------- Sections ---------- */
-      section { padding: 40px 0 4px; }
       h2 {
-        font-size: 24px;
+        font-size: 22px;
         font-weight: 700;
-        letter-spacing: -0.01em;
-        margin: 0 0 4px;
+        margin: 36px 0 6px;
       }
       .section-lead {
         font-size: 15px;
         color: var(--label-2);
-        margin: 0 0 20px;
+        margin: 0 0 14px;
       }
-      .category { margin: 0 0 28px; }
-      .category:last-child { margin-bottom: 8px; }
       h3 {
         font-size: 13px;
-        font-weight: 600;
-        letter-spacing: 0.06em;
+        font-weight: 400;
         color: var(--label-2);
-        margin: 0 0 10px;
-        padding-left: 2px;
+        margin: 22px 0 6px;
+        padding-left: 16px;
       }
 
-      /* ---------- Tool list (grouped) ---------- */
+      /* ---------- グループ（カード） ---------- */
+      .group {
+        background: var(--card);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .group .row {
+        padding: 11px 16px;
+        font-size: 17px;
+      }
+      .group .row + .row {
+        border-top: 0.5px solid var(--separator);
+      }
+      .bio {
+        font-size: 17px;
+        margin: 0;
+        padding: 12px 16px;
+      }
+
+      /* ---------- ツール一覧 ---------- */
       .tool-list {
         list-style: none;
         margin: 0;
         padding: 0;
         background: var(--card);
-        border: 1px solid var(--separator);
-        border-radius: 14px;
+        border-radius: 10px;
         overflow: hidden;
       }
-      @media (prefers-color-scheme: dark) {
-        .tool-list { border-color: var(--separator); }
+      .tool-list li + li .tool-link {
+        border-top: 0.5px solid var(--separator);
       }
-      .tool-list li + li { border-top: 1px solid var(--separator); }
       .tool-link {
         display: flex;
         align-items: center;
-        gap: 14px;
-        padding: 16px 18px;
-        min-height: 44px;
+        gap: 10px;
+        margin-left: 16px;
+        padding: 11px 16px 11px 0;
         text-decoration: none;
         color: inherit;
         -webkit-tap-highlight-color: transparent;
       }
-      .tool-link:active { background: var(--bg-grouped); }
-      @media (hover: hover) {
-        .tool-link:hover { background: var(--bg-grouped); }
-      }
-      .tool-link:focus-visible {
-        outline: 2px solid var(--accent);
-        outline-offset: -2px;
-      }
+      .tool-link:active { background: var(--fill); }
       .tool-main { flex: 1 1 auto; min-width: 0; }
       .tool-name {
         display: block;
         font-size: 17px;
-        font-weight: 600;
         line-height: 1.35;
       }
       .tool-desc {
         display: block;
-        font-size: 14px;
+        font-size: 15px;
         color: var(--label-2);
-        line-height: 1.5;
-        margin-top: 2px;
+        line-height: 1.45;
+        margin-top: 1px;
       }
       .chevron {
         flex: 0 0 auto;
@@ -168,30 +140,22 @@
         line-height: 1;
       }
 
-      /* ---------- About making ---------- */
+      /* ---------- ツール作りについて ---------- */
       .about p {
-        font-size: 16px;
-        margin: 0 0 12px;
-        max-width: 36em;
+        font-size: 17px;
+        margin: 0 0 10px;
       }
       .about p:last-child { margin-bottom: 0; }
 
-      /* ---------- Footer ---------- */
+      /* ---------- フッター ---------- */
       footer {
-        margin-top: 56px;
-        border-top: 1px solid var(--separator);
-        padding: 24px 0 48px;
+        padding: 40px 0 44px;
+        text-align: center;
       }
       footer p {
         font-size: 13px;
         color: var(--label-2);
         margin: 0;
-      }
-
-      @media (max-width: 480px) {
-        .profile { padding-top: 40px; }
-        .profile .name { font-size: 34px; }
-        section { padding-top: 32px; }
       }
     </style>
   </head>
@@ -199,16 +163,16 @@
     <main class="wrap">
 
       <!-- 自己紹介 -->
-      <div class="profile">
-        <h1 class="name">t0m</h1>
-        <p class="role">学生 ・ 生徒会 / バレーボール / 音響</p>
-        <p class="bio">学生です。生徒会活動とバレーボールをしていて、学校行事では音響まわりも担当しています。「現場でこれがあれば」と思ったものを、そのまま小さなWebツールにしています。</p>
-        <ul class="tags">
-          <li>生徒会活動</li>
-          <li>バレーボール</li>
-          <li>音響・PA</li>
-          <li>Webツール制作</li>
-        </ul>
+      <h1>t0m</h1>
+      <p class="role">バレーボール / 音響</p>
+      <div class="group">
+        <p class="bio">バレーボールをしていて、行事では音響まわりも担当しています。「現場でこれがあれば」と思ったものを、そのまま小さなWebツールにしています。</p>
+      </div>
+      <h3>やっていること</h3>
+      <div class="group">
+        <div class="row">バレーボール</div>
+        <div class="row">音響・PA</div>
+        <div class="row">Webツール制作</div>
       </div>
 
       <!-- ツールポータル -->
@@ -216,74 +180,66 @@
         <h2 id="tools-heading">作ったツール</h2>
         <p class="section-lead">公開中のツールへのリンク集です。どれもブラウザだけで使えます。</p>
 
-        <div class="category">
-          <h3>行事・進行</h3>
-          <ul class="tool-list">
-            <li>
-              <a class="tool-link" href="https://admirable-meringue-a78390.netlify.app/">
-                <span class="tool-main">
-                  <span class="tool-name">集会プログラムタイマー</span>
-                  <span class="tool-desc">集会や行事の進行用タイマー。項目ごとに時間が自動で進みます。</span>
-                </span>
-                <span class="chevron" aria-hidden="true">›</span>
-              </a>
-            </li>
-            <li>
-              <a class="tool-link" href="https://comforting-brigadeiros-ced6ea.netlify.app/">
-                <span class="tool-main">
-                  <span class="tool-name">イベントライブボード</span>
-                  <span class="tool-desc">イベントのお知らせとスポット状況をリアルタイムで伝える掲示板。</span>
-                </span>
-                <span class="chevron" aria-hidden="true">›</span>
-              </a>
-            </li>
-          </ul>
-        </div>
+        <h3>行事・進行</h3>
+        <ul class="tool-list">
+          <li>
+            <a class="tool-link" href="https://admirable-meringue-a78390.netlify.app/">
+              <span class="tool-main">
+                <span class="tool-name">集会プログラムタイマー</span>
+                <span class="tool-desc">集会や行事の進行用タイマー。項目ごとに時間が自動で進みます。</span>
+              </span>
+              <span class="chevron" aria-hidden="true">›</span>
+            </a>
+          </li>
+          <li>
+            <a class="tool-link" href="https://comforting-brigadeiros-ced6ea.netlify.app/">
+              <span class="tool-main">
+                <span class="tool-name">イベントライブボード</span>
+                <span class="tool-desc">イベントのお知らせとスポット状況をリアルタイムで伝える掲示板。</span>
+              </span>
+              <span class="chevron" aria-hidden="true">›</span>
+            </a>
+          </li>
+        </ul>
 
-        <div class="category">
-          <h3>音響・放送</h3>
-          <ul class="tool-list">
-            <li>
-              <a class="tool-link" href="https://gilded-sherbet-7f9671.netlify.app/">
-                <span class="tool-main">
-                  <span class="tool-name">音量メーター</span>
-                  <span class="tool-desc">マイクで今の音の大きさを確認する、放送系のチェック用ツール。</span>
-                </span>
-                <span class="chevron" aria-hidden="true">›</span>
-              </a>
-            </li>
-          </ul>
-        </div>
+        <h3>音響・放送</h3>
+        <ul class="tool-list">
+          <li>
+            <a class="tool-link" href="https://gilded-sherbet-7f9671.netlify.app/">
+              <span class="tool-main">
+                <span class="tool-name">音量メーター</span>
+                <span class="tool-desc">マイクで今の音の大きさを確認する、放送系のチェック用ツール。</span>
+              </span>
+              <span class="chevron" aria-hidden="true">›</span>
+            </a>
+          </li>
+        </ul>
 
-        <div class="category">
-          <h3>イベント運営</h3>
-          <ul class="tool-list">
-            <li>
-              <a class="tool-link" href="https://thriving-twilight-81a8b2.netlify.app/">
-                <span class="tool-main">
-                  <span class="tool-name">来場者カウンター</span>
-                  <span class="tool-desc">各入口のスタッフが数えて、本部モニターにリアルタイムで集計。</span>
-                </span>
-                <span class="chevron" aria-hidden="true">›</span>
-              </a>
-            </li>
-          </ul>
-        </div>
+        <h3>イベント運営</h3>
+        <ul class="tool-list">
+          <li>
+            <a class="tool-link" href="https://thriving-twilight-81a8b2.netlify.app/">
+              <span class="tool-main">
+                <span class="tool-name">来場者カウンター</span>
+                <span class="tool-desc">各入口のスタッフが数えて、本部モニターにリアルタイムで集計。</span>
+              </span>
+              <span class="chevron" aria-hidden="true">›</span>
+            </a>
+          </li>
+        </ul>
 
-        <div class="category">
-          <h3>動画・音楽</h3>
-          <ul class="tool-list">
-            <li>
-              <a class="tool-link" href="https://youtube-playlist-creator.vercel.app/">
-                <span class="tool-main">
-                  <span class="tool-name">YouTubeプレイリストクリエイター</span>
-                  <span class="tool-desc">YouTubeのURLを貼るだけでプレイリストを作って連続再生。</span>
-                </span>
-                <span class="chevron" aria-hidden="true">›</span>
-              </a>
-            </li>
-          </ul>
-        </div>
+        <h3>動画・音楽</h3>
+        <ul class="tool-list">
+          <li>
+            <a class="tool-link" href="https://youtube-playlist-creator.vercel.app/">
+              <span class="tool-main">
+                <span class="tool-name">YouTubeプレイリストクリエイター</span>
+                <span class="tool-desc">YouTubeのURLを貼るだけでプレイリストを作って連続再生。</span>
+              </span>
+              <span class="chevron" aria-hidden="true">›</span>
+            </a>
+          </li>
+        </ul>
       </section>
 
       <!-- ツール作りについて -->
