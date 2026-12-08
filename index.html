@@ -108,6 +108,10 @@
       }
       .tool-link:active { background: var(--fill); }
       .tool-main { flex: 1 1 auto; min-width: 0; }
+      .beta {
+        display: inline-block; font-size: 11px; font-weight: 700; color: #fff;
+        background: #ff9500; border-radius: 5px; padding: 1px 7px; vertical-align: 3px; margin-left: 6px;
+      }
       .tool-name {
         display: block;
         font-size: 17px;
@@ -201,6 +205,19 @@
               <span class="tool-main">
                 <span class="tool-name">YouTubeプレイリストクリエイター</span>
                 <span class="tool-desc">YouTubeのURLを貼るだけでプレイリストを作って連続再生。</span>
+              </span>
+              <span class="chevron" aria-hidden="true">›</span>
+            </a>
+          </li>
+        </ul>
+
+        <h3>勉強</h3>
+        <ul class="tool-list">
+          <li>
+            <a class="tool-link" href="https://study-room-gules.vercel.app/">
+              <span class="tool-main">
+                <span class="tool-name">オンライン自習室<span class="beta">ベータ版</span></span>
+                <span class="tool-desc">みんなで集まれるオンライン自習室カフェ。席について勉強すると、時間が記録されてポイントがたまります（アカウント制）。</span>
               </span>
               <span class="chevron" aria-hidden="true">›</span>
             </a>
