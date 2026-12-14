@@ -317,6 +317,61 @@ input:focus{background:#FFFDF4}
 #panels.local .reveal-hand{width:82px;height:82px;font-size:44px}
 #panels.local .quiz-q{font-size:20px}
 #panels.local .tap-count{font-size:52px}
+/* ---------- doubt ---------- */
+.btn.doubt{background:var(--pink)}
+.panel.doubt-panel{overflow:hidden;gap:7px;padding:11px 12px}
+.doubt-opp{display:flex;align-items:center;gap:10px}
+.doubt-fan{display:flex;align-items:center;flex:1;min-width:0;overflow:hidden;padding:4px 2px}
+.card-back{width:24px;height:33px;flex:none;border:2.5px solid var(--ink);border-radius:6px;margin-left:-13px;
+  background:repeating-linear-gradient(45deg,var(--teal) 0 7px,var(--teal-d) 7px 14px);box-shadow:2px 2px 0 rgba(25,25,25,.35)}
+.card-back:first-child{margin-left:0}
+.card-back.red{background:repeating-linear-gradient(45deg,var(--red) 0 7px,var(--red-d) 7px 14px)}
+.doubt-wins{font-family:"Zen Maru Gothic";font-weight:900;font-size:17px;background:#fff;border:2.5px solid var(--ink);
+  border-radius:999px;padding:3px 13px;box-shadow:3px 3px 0 var(--ink);white-space:nowrap}
+.doubt-center{display:flex;align-items:center;gap:14px;background:#FFF8E1;border:3px dashed var(--ink);
+  border-radius:18px;padding:8px 12px;min-height:94px}
+.pile-stack{position:relative;width:56px;height:76px;flex:none;margin-left:8px}
+.pile-stack .card-back{position:absolute;width:48px;height:68px;margin:0;border-radius:9px}
+.pile-stack .card-back:nth-child(1){left:0;top:5px;transform:rotate(-7deg)}
+.pile-stack .card-back:nth-child(2){left:5px;top:2px;transform:rotate(3deg)}
+.pile-stack .card-back:nth-child(3){left:9px;top:0;transform:rotate(9deg)}
+.pile-count{position:absolute;right:-13px;bottom:-9px;background:var(--red);color:#fff;border:3px solid var(--ink);
+  border-radius:999px;font-family:"Zen Maru Gothic";font-weight:900;font-size:16px;padding:1px 11px;z-index:2;box-shadow:3px 3px 0 var(--ink)}
+.declared-rank{font-family:"Zen Maru Gothic";font-size:42px;font-weight:900;line-height:1;background:var(--ink);color:var(--mustard);
+  border:3px solid var(--ink);border-radius:16px;padding:6px 18px;box-shadow:4px 4px 0 rgba(25,25,25,.35);transform:rotate(-2deg)}
+.rank-cycle{display:flex;flex-wrap:nowrap;gap:3px;justify-content:center}
+.rank-cycle span{font-size:11px;font-weight:900;border:2px solid var(--ink);border-radius:6px;padding:0 4px;background:#fff;opacity:.55}
+.rank-cycle span.now{background:var(--mustard);opacity:1;transform:scale(1.18) rotate(-3deg)}
+.doubt-log{display:flex;flex-direction:column;gap:6px}
+.doubt-log .chat-bubble{padding:3px 12px;font-size:13.5px;border-width:2.5px}
+.doubt-hand{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(50px,1fr));
+  gap:8px;align-content:start;padding:10px 2px 8px}
+.pcard{position:relative;aspect-ratio:.72;border:3px solid var(--ink);border-radius:11px;background:#fff;
+  box-shadow:3px 3px 0 var(--ink);padding:0;font-family:"Zen Maru Gothic";font-weight:900;transition:transform .1s}
+.pcard .corner{position:absolute;top:2px;left:5px;font-size:16px;line-height:1.05;text-align:center}
+.pcard .corner small{display:block;font-size:13px}
+.pcard .suit-big{font-size:32px;line-height:1}
+.pcard .corner.br{top:auto;left:auto;bottom:2px;right:5px;transform:rotate(180deg)}
+.pcard.red{color:var(--red)}
+.pcard.sel{background:#FFF0C2;transform:translateY(-9px) rotate(-2.5deg);outline:4px solid var(--red);outline-offset:1px}
+.pcard:disabled{opacity:1}
+.pcard.deal{animation:dealIn .45s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes dealIn{from{transform:translateY(-46px) rotate(-9deg) scale(.6);opacity:0}to{transform:translateY(0) rotate(0) scale(1);opacity:1}}
+.doubt-actions{display:flex;gap:10px;align-items:stretch}
+.doubt-actions .btn{flex:1}
+.btn.doubt-big{background:var(--red);color:#fff;font-size:27px;font-family:"Zen Maru Gothic";min-height:66px;transform:rotate(-1deg)}
+@keyframes doubtpulse{from{transform:rotate(-1.2deg) scale(1)}to{transform:rotate(1.2deg) scale(1.04)}}
+.doubt-wait{text-align:center;font-weight:900;font-size:18px;padding:14px 6px}
+.reveal-cards{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;padding:6px 0}
+.reveal-cards .pcard{width:64px;animation:flipIn .55s cubic-bezier(.2,1.4,.4,1) both}
+.reveal-cards .pcard.lie{background:#FFE3DE;outline:4px solid var(--red)}
+.reveal-cards .pcard.truth{background:#D8F0EF;outline:4px solid var(--teal)}
+@keyframes flipIn{from{transform:rotateY(90deg) scale(.7);opacity:0}to{transform:rotateY(0) scale(1);opacity:1}}
+.doubt-cover{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px 8px}
+.doubt-cover .big-back{width:96px;height:138px;border:4px solid var(--ink);border-radius:16px;transform:rotate(-5deg);
+  background:repeating-linear-gradient(45deg,var(--red) 0 12px,var(--red-d) 12px 24px);box-shadow:6px 6px 0 var(--ink);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-family:"Zen Maru Gothic";font-size:44px;font-weight:900}
+@media (prefers-reduced-motion:reduce){.pcard.deal,.reveal-cards .pcard,.btn.doubt-big{animation:none}}
 @media (max-height:640px){.logo{font-size:46px}.menu{gap:9px}.btn{padding:11px 14px;min-height:50px}}
 </style>
 </head>
@@ -340,6 +395,7 @@ input:focus{background:#FFFDF4}
     <div class="menu">
       <button class="btn red" data-act="go-online"><span class="ttl">ふたりでオンライン<small>部屋コードで友だちとつながる</small></span><span>▶</span></button>
       <button class="btn teal" data-act="start-local"><span class="ttl">1台で2人<small>同じ画面を分け合って協力</small></span><span>▶</span></button>
+      <button class="btn doubt" data-act="go-doubt"><span class="ttl">ダウト ♠♥♦♣<small>ウソを見破れ!トランプ対戦（オンライン・1台・CPU）</small></span><span>▶</span></button>
       <button class="btn mustard" data-act="start-solo"><span class="ttl">ひとりで練習<small>CPUの相方とミッション挑戦</small></span><span>▶</span></button>
       <button class="btn" data-act="go-mini"><span class="ttl">ミニゲーム<small>じゃんけん・早押しクイズ・しりとり など8種</small></span><span>▶</span></button>
     </div>
@@ -451,6 +507,9 @@ input:focus{background:#FFFDF4}
     <div>ヒント役は<b>ヒントボタン</b>を押して相方に伝える。声は出さなくてOK。スタンプでも気持ちを伝えよう。</div>
     <div><b>オンライン</b>：部屋コードを友だちに伝えて、それぞれのスマホで入る。誘い文コピーでLINEに貼れるよ。</div>
     <div><b>ミニゲーム</b>：じゃんけんや早押しクイズなど、短く遊べる対戦・協力ゲーム8種。</div>
+    <div><b>ダウト</b>：宣言された数字（A→2→…→K）のカードを1〜4枚、裏向きで出す。本当のカードじゃなくてもOK、ウソも作戦!</div>
+    <div>相手は<b>「ダウト!」</b>か<b>「スルー」</b>を選ぶ。ウソなら出した人が、本当ならダウトした人が場のカード全部を引き取る。</div>
+    <div>先に手札をなくした方の勝ち。ただし最後のカードがウソで見破られたら、場を引き取って続行だよ。</div>
   </div>
   <div style="height:16px"></div>
   <button class="btn red" data-act="howto-close">わかった!</button>
@@ -465,6 +524,22 @@ input:focus{background:#FFFDF4}
     <button class="btn teal" data-act="mini-mode" data-v="local"><span class="ttl">1台で2人<small>同じ画面で対戦・協力</small></span></button>
     <button class="btn mustard" data-act="mini-mode" data-v="solo"><span class="ttl">ひとりでCPUと<small>サクッと1人でも</small></span></button>
     <button class="btn" data-act="mini-mode-close">やめる</button>
+  </div>
+</div></div>
+
+<!-- DOUBT MODE SELECT -->
+<div class="overlay" id="ov-doubt-mode"><div class="sheet">
+  <h2 style="font-size:28px;margin-bottom:6px">ダウト ♠♥♦♣</h2>
+  <div class="howto-list" style="margin-bottom:14px">
+    <div>宣言の数字（A→2→…→K）のカードを1〜4枚、裏向きで出す。<b>ウソでもOK!</b></div>
+    <div>相手は<b>ダウト!</b>か<b>スルー</b>。見破れば相手が、本当なら自分が場の全部を引き取る。</div>
+    <div>先に手札をなくした方の勝ち。最後がウソで見破られたら続行!</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:11px">
+    <button class="btn red" data-act="doubt-mode" data-v="online"><span class="ttl">オンラインで2人<small>部屋コードで友だちと心理戦</small></span></button>
+    <button class="btn teal" data-act="doubt-mode" data-v="local"><span class="ttl">1台で2人<small>渡し画面つき、手札は見えない</small></span></button>
+    <button class="btn mustard" data-act="doubt-mode" data-v="solo"><span class="ttl">ひとりでCPUと<small>CPUもウソをつくし、見破ってくる</small></span></button>
+    <button class="btn" data-act="doubt-mode-close">やめる</button>
   </div>
 </div></div>
 
@@ -558,6 +633,8 @@ const G={
   room:null, channel:null, sb:null, partnerOnline:false, partnerReady:false, myReady:false,
   offset:0, sound:true, pendingMini:false, inGame:false, paused:false, pauseStarted:0,
   run:null, mission:null, mini:null, epoch:0, screen:"title", lastTickSec:-1,
+  doubt:null, doubtView:null, doubtUI:{selected:[],coverKey:null,selKey:null,pending:false,celebrated:""},
+  doubtWins:{p1:0,p2:0}, doubtStarter:"p1", doubtSession:false, pendingDoubt:false, _stampMode:null,
 };
 function nowHost(){return Date.now()+(G.mode==="online"&&!G.isHost?G.offset:0)}
 function isController(){return G.mode!=="online"||G.isHost}
@@ -588,7 +665,10 @@ function dispatch(type,p){
     case "stamp":showStampPop(p.text,p.from);break;
     case "ping":if(G.isHost)sendOnly("pong",{t0:p.t0,hostNow:Date.now()});break;
     case "pong":{const rtt=Date.now()-p.t0;G.offset=(p.hostNow+rtt/2)-Date.now();break}
-    case "rematch-req":showStampPop("もう一回!",p.from);sfx("hint");break;
+    case "rematch-req":showStampPop(p.text||"もう一回!",p.from);sfx("hint");break;
+    case "doubt-act":onDoubtAct(p);break;
+    case "doubt-state":onDoubtState(p);break;
+    case "doubt-sync":if(G.isHost&&G.doubt)sendDoubtState();break;
   }
 }
 
@@ -603,7 +683,7 @@ function showStampPop(text,from){
 }
 function sendStamp(text){
   if(G.mode==="local"){showStampPop(text,null);return}
-  if(G.mode==="solo"){showStampPop(text,"p1");later(()=>{if(Math.random()<.75)showStampPop(text==="待って"?"OK":"OK","p2")},700+Math.random()*700);return}
+  if(G.mode==="solo"){showStampPop(text,"p1");later(()=>{if(Math.random()<.75)showStampPop(G.doubt?["ふふん","ほんとに?","OK"][Math.floor(Math.random()*3)]:"OK","p2")},700+Math.random()*700);return}
   emit("stamp",{text});
 }
 
@@ -626,7 +706,7 @@ function setupRoom(code,host){
   G.names[host?"p2":"p1"]="あいて";
   const ch=sb.channel("futari-"+code,{config:{broadcast:{self:false},presence:{key:G.me}}});
   G.channel=ch;
-  ["mission-start","mact","mend","results","mini-menu","mini-start","mini-act","mini-end","stamp","ping","pong","rematch-req"]
+  ["mission-start","mact","mend","results","mini-menu","mini-start","mini-act","mini-end","stamp","ping","pong","rematch-req","doubt-act","doubt-state","doubt-sync"]
     .forEach(ev=>ch.on("broadcast",{event:ev},({payload})=>dispatch(ev,payload)));
   ch.on("presence",{event:"sync"},()=>{
     const st=ch.presenceState();let partner=null;
@@ -636,6 +716,8 @@ function setupRoom(code,host){
     if(partner){G.names[other(G.me)]=partner.name||"あいて";G.partnerReady=!!partner.ready}
     else G.partnerReady=false;
     if(G.partnerOnline&&!was){sfx("hint");if(!G.isHost)sendOnly("ping",{t0:Date.now()});
+      if(G.isHost&&G.doubt)sendDoubtState();
+      if(!G.isHost&&G.doubtView)sendOnly("doubt-sync",{});
       if(G.paused)resumeFromPause();}
     if(!G.partnerOnline&&was&&G.inGame)pauseForDisconnect();
     renderLobby();
@@ -695,6 +777,7 @@ function renderLobby(){
   else html+=`<button class="btn" data-act="unready">準備を取り消す</button>`;
   if(G.isHost){
     html+=`<button class="btn red" data-act="host-start-mission" ${both?"":"disabled"}>ミッション開始（全8種）</button>`;
+    html+=`<button class="btn doubt" data-act="host-start-doubt" ${both?"":"disabled"}>ダウト開始 ♠♥♦♣</button>`;
     html+=`<button class="btn teal" data-act="host-mini-menu" ${G.partnerOnline?"":"disabled"}>ミニゲームを選ぶ</button>`;
     $("#lobby-note").textContent=both?"ふたりとも準備OK。はじめよう!":(G.partnerOnline?"ふたりとも「準備OK」を押したら開始できるよ":"コードを友だちに伝えて、入ってもらおう");
   }else{
@@ -746,7 +829,7 @@ const seed=Math.floor(Math.random()*1e9);
 emit("mission-start",{idx,seed,playAt:nowHost()+3400,run:JSON.parse(JSON.stringify(G.run))});
 }
 function onMissionStart(p){
-G.epoch++;G.inGame=true;G.mini=null;
+G.epoch++;G.inGame=true;G.mini=null;G.doubt=null;G.doubtView=null;
 if(p.run)G.run=p.run;
 const def=MISSIONS[p.idx];
 G.mission={idx:p.idx,def,seed:p.seed,playAt:p.playAt,deadline:p.playAt+def.limit,
@@ -814,6 +897,8 @@ return {};
 function renderHUD(){
 const m=G.mission,r=G.run;
 if(!m||!r)return;
+$("#timerbar").style.display="";setStampbar("default");
+$("#hud").style.flexWrap="";$("#role-banner").style.fontSize="";
 const hearts=[0,1,2].map(i=>`<span class="${i<r.lives?"":"off"}">♥</span>`).join("");
 $("#hud").innerHTML=`
 <span class="mission-no">MISSION ${m.idx+1}/8 ${esc(m.def.title)}</span>
@@ -1434,7 +1519,7 @@ const MINIS=[
   {id:"memory",title:"記憶カード",desc:"同じ絵柄をそろえよう。交互にめくる",tag:"対戦",cls:"c-blue"},
 ];
 function openMiniMenu(){
-  G.epoch++;G.inGame=false;G.mission=null;G.mini=null;
+  G.epoch++;G.inGame=false;G.mission=null;G.mini=null;G.doubt=null;G.doubtView=null;
   show("mini-menu");
   $("#mini-mode-chip").textContent=G.mode==="online"?"オンライン":G.mode==="solo"?"CPUと対戦":"1台で2人";
   const canPick=G.mode!=="online"||G.isHost;
@@ -1452,7 +1537,7 @@ function startMini(id){
   emit("mini-start",{id,seed,startAt:nowHost()+600});
 }
 function onMiniStart(p){
-  G.epoch++;G.inGame=true;G.mission=null;
+  G.epoch++;G.inGame=true;G.mission=null;G.doubt=null;G.doubtView=null;
   const def=MINIS.find(x=>x.id===p.id);
   G.mini={id:p.id,def,seed:p.seed,startAt:p.startAt,ended:false,S:setupMiniState(p.id,p.seed,p.startAt)};
   show("game");renderMini();sfx("drum");
@@ -1494,6 +1579,8 @@ function vsBarHTML(S){
 }
 function renderMini(){
   const mn=G.mini;if(!mn)return;
+  $("#timerbar").style.display="";setStampbar("default");
+  $("#hud").style.flexWrap="";$("#role-banner").style.fontSize="";
   $("#hud").innerHTML=`<span class="mission-no">ミニゲーム</span>
     <span style="font-family:'Zen Maru Gothic';font-weight:900;font-size:20px">${esc(mn.def.title)}</span>
     <span class="partner-status" style="margin-left:auto">${G.mode==="online"?`<span class="dot ${G.partnerOnline?"":"off"}"></span>${esc(G.names[other(G.me)])}`:G.mode==="solo"?"CPUと対戦":"1台で2人"}</span>`;
@@ -2100,6 +2187,446 @@ function miniLoop(now){
   }
 }
 
+/* ================= doubt (ダウト) ================= */
+const RANKS=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+const SUITS=[{ch:"♠",red:false},{ch:"♥",red:true},{ch:"♦",red:true},{ch:"♣",red:false}];
+function cardRank(id){return id%13}
+function cardSuit(id){return Math.floor(id/13)}
+function sortHand(ids){return ids.slice().sort((a,b)=>cardRank(a)-cardRank(b)||cardSuit(a)-cardSuit(b))}
+function setStampbar(mode){
+  if(G._stampMode===mode)return;G._stampMode=mode;
+  const sets={default:["こっち!","待って","いくよ","OK"],doubt:["ほんとに?","あやしい","ふふん","OK"]};
+  $("#stampbar").innerHTML=sets[mode].map(t=>`<button class="stamp-btn" data-act="stamp" data-v="${t}">${t}</button>`).join("");
+}
+/* --- engine (pure state transitions; host/local/solo run this) --- */
+function createDoubt(names,starter,rng){
+  rng=rng||Math.random;
+  const deck=shuffleSeeded(Array.from({length:52},(_,i)=>i),rng);
+  return {
+    hands:{p1:sortHand(deck.slice(0,26)),p2:sortHand(deck.slice(26))},
+    pile:[],rankIdx:0,turn:starter,phase:"place",last:null,reveal:null,winner:null,
+    turnNo:0,names:{p1:names.p1,p2:names.p2},
+    log:[{who:null,text:`ダウト開始!${names[starter]}から「A」`}],
+    cpuMem:{lies:0,truths:0},winsCounted:false,_cpuKey:"",_resolveKey:"",
+  };
+}
+function doubtLog(D,who,text){D.log.push({who,text});if(D.log.length>14)D.log=D.log.slice(-14)}
+function doubtPlace(D,actor,ids){
+  if(!D||D.phase!=="place"||D.turn!==actor)return false;
+  if(!Array.isArray(ids)||ids.length<1||ids.length>4)return false;
+  if(new Set(ids).size!==ids.length)return false;
+  if(!ids.every(id=>D.hands[actor].includes(id)))return false;
+  D.hands[actor]=D.hands[actor].filter(id=>!ids.includes(id));
+  D.pile.push(...ids);
+  D.last={by:actor,rankIdx:D.rankIdx,count:ids.length,cards:ids.slice()};
+  D.phase="decide";D.turnNo++;
+  doubtLog(D,actor,`「${RANKS[D.rankIdx]}」を${ids.length}枚出した`);
+  return true;
+}
+function doubtDecide(D,actor,doubt){
+  if(!D||D.phase!=="decide"||!D.last||actor!==other(D.last.by))return false;
+  const last=D.last;
+  if(!doubt){
+    doubtLog(D,actor,"スルーした");
+    if(D.hands[last.by].length===0){D.winner=last.by;D.phase="over";D.last=null;
+      doubtLog(D,last.by,"手札がなくなった!勝ち!");return true}
+    D.rankIdx=(D.rankIdx+1)%13;D.turn=actor;D.phase="place";D.last=null;
+    return true;
+  }
+  const lie=last.cards.some(id=>cardRank(id)!==last.rankIdx);
+  if(last.by==="p1"){if(lie)D.cpuMem.lies++;else D.cpuMem.truths++}
+  D.reveal={cards:last.cards.slice(),lie,taker:lie?last.by:actor,by:last.by,doubter:actor,
+    rankIdx:last.rankIdx,count:last.count,pileCount:D.pile.length};
+  D.phase="reveal";
+  doubtLog(D,actor,"ダウト!!");
+  return true;
+}
+function doubtResolve(D){
+  if(!D||D.phase!=="reveal"||!D.reveal)return false;
+  const r=D.reveal;
+  D.hands[r.taker]=sortHand([...D.hands[r.taker],...D.pile]);
+  D.pile=[];
+  doubtLog(D,r.taker,r.lie?`ウソだった!${D.names[r.taker]}が${r.pileCount}枚引き取った`
+    :`本当だった!${D.names[r.taker]}が${r.pileCount}枚引き取った`);
+  D.reveal=null;D.last=null;
+  if(D.hands[r.by].length===0&&!r.lie){D.winner=r.by;D.phase="over";
+    doubtLog(D,r.by,"手札がなくなった!勝ち!");return true}
+  D.rankIdx=(D.rankIdx+1)%13;D.turn=other(r.by);D.phase="place";
+  return true;
+}
+function doubtViewFor(D,player,wins){
+  const opp=other(player);
+  return {
+    me:player,myHand:D.hands[player].slice(),oppCount:D.hands[opp].length,
+    pileCount:D.pile.length,rankIdx:D.rankIdx,turn:D.turn,phase:D.phase,turnNo:D.turnNo,
+    last:D.last?{by:D.last.by,rankIdx:D.last.rankIdx,count:D.last.count}:null,
+    myLastCards:(D.last&&D.last.by===player)?D.last.cards.slice():null,
+    reveal:D.phase==="reveal"?JSON.parse(JSON.stringify(D.reveal)):null,
+    winner:D.winner,log:D.log.slice(-4),wins:{p1:wins.p1,p2:wins.p2},
+  };
+}
+/* --- CPU --- */
+function cpuJunkPick(junk,count){
+  const groups={};
+  junk.forEach(id=>{(groups[cardRank(id)]=groups[cardRank(id)]||[]).push(id)});
+  const sorted=Object.values(groups).sort((a,b)=>b.length-a.length);
+  const out=[];
+  for(const g of sorted)for(const id of g){if(out.length<count)out.push(id)}
+  return out;
+}
+function cpuChoosePlace(D,player,rng){
+  rng=rng||Math.random;
+  const hand=D.hands[player];
+  const truth=hand.filter(id=>cardRank(id)===D.rankIdx);
+  const junk=hand.filter(id=>cardRank(id)!==D.rankIdx);
+  if(hand.length<=4&&truth.length===hand.length)return hand.slice();
+  if(truth.length){
+    const r=rng();
+    if(r<0.45)return truth.slice();
+    if(r<0.85&&junk.length&&truth.length<4)return [...truth,...cpuJunkPick(junk,1)];
+    if(junk.length&&truth.length<3)return [...truth,...cpuJunkPick(junk,2)];
+    if(junk.length&&truth.length<4)return [...truth,...cpuJunkPick(junk,1)];
+    return truth.slice();
+  }
+  if(hand.length<=4&&rng()<0.85)return hand.slice();
+  let count=rng()<0.15?1:(rng()<0.65?2:3);
+  if(D.pile.length>=26)count=Math.min(count,2);
+  return cpuJunkPick(junk,Math.min(count,hand.length));
+}
+function cpuChooseDoubt(D,player,rng){
+  rng=rng||Math.random;
+  const last=D.last;if(!last)return false;
+  const mine=D.hands[player].filter(id=>cardRank(id)===last.rankIdx).length;
+  const placerLeft0=D.hands[last.by].length;
+  if(last.count>4-mine&&rng()<(placerLeft0<=3?0.85:0.15))return true;
+  let p=0.01+(last.count-1)*0.025+mine*0.01;
+  const placerLeft=D.hands[last.by].length;
+  if(placerLeft===0)p=Math.max(p,0.55);
+  else if(placerLeft<=3)p+=0.10;
+  else if(placerLeft<=6)p+=0.08;
+  if(D.pile.length>=16&&placerLeft>0)p-=0.05;
+  if(D.pile.length>=28&&placerLeft>0)p-=0.05;
+  const mem=D.cpuMem,total=mem.lies+mem.truths;
+  if(total>=2)p+=(mem.lies/total-0.35)*0.25;
+  p+=Math.min(0.08,D.turnNo*0.002);
+  if(last.count===1)p-=0.06;
+  return rng()<clamp(p,0.05,0.93);
+}
+/* --- UI / flow --- */
+function doubtActor(view){
+  if(view.phase==="place")return view.turn;
+  if(view.phase==="decide"&&view.last)return other(view.last.by);
+  if(view.phase==="reveal"&&view.reveal)return view.reveal.doubter;
+  return view.winner||view.turn;
+}
+function startDoubtMatch(){
+  if(G.mode==="online"&&!G.isHost)return;
+  G.epoch++;G.inGame=true;G.mission=null;G.mini=null;
+  const starter=G.doubtStarter;G.doubtStarter=other(starter);
+  G.doubt=createDoubt(G.names,starter);
+  G.doubtUI={selected:[],coverKey:null,selKey:null,pending:false,celebrated:""};
+  show("game");
+  afterDoubtChange();
+}
+function sendDoubtState(){
+  if(G.mode!=="online"||!G.isHost||!G.doubt)return;
+  sendOnly("doubt-state",{view:doubtViewFor(G.doubt,"p2",G.doubtWins)});
+}
+function afterDoubtChange(){
+  const D=G.doubt;if(!D)return;
+  if(D.winner&&!D.winsCounted){D.winsCounted=true;G.doubtWins[D.winner]++}
+  sendDoubtState();
+  renderDoubtCurrent();
+  if(D.phase==="reveal"){
+    const key=D.turnNo+"-reveal";
+    if(D._resolveKey!==key){D._resolveKey=key;
+      later(()=>{if(G.doubt===D&&D.phase==="reveal"){doubtResolve(D);afterDoubtChange()}},2900);}
+  }
+  if(D.phase==="over"&&G.doubtUI.celebrated!==D.turnNo+"-"+D.winner){
+    G.doubtUI.celebrated=D.turnNo+"-"+D.winner;
+    const iWon=G.mode==="local"||D.winner===G.me;
+    if(iWon){sfx("fanfare");confettiBurst(140);vib([50,50,140])}else{sfx("lose");vib(90)}
+  }
+  scheduleDoubtCPU();
+}
+function scheduleDoubtCPU(){
+  if(G.mode!=="solo")return;
+  const D=G.doubt;if(!D||D.phase==="over"||D.phase==="reveal")return;
+  const key=D.turnNo+"-"+D.phase;
+  if(D._cpuKey===key)return;D._cpuKey=key;
+  if(D.phase==="place"&&D.turn==="p2"){
+    const ids=cpuChoosePlace(D,"p2");
+    const bluff=ids.some(id=>cardRank(id)!==D.rankIdx);
+    const delay=bluff?(Math.random()<0.3?650+Math.random()*500:1750+Math.random()*1650)
+      :900+Math.random()*1250;
+    if(bluff&&Math.random()<0.25)later(()=>{if(G.doubt===D)showStampPop("ふふん","p2")},delay*0.55);
+    later(()=>{if(G.doubt===D&&D.phase==="place"&&D.turn==="p2"){
+      if(doubtPlace(D,"p2",ids)){sfx("flip");vib(30);afterDoubtChange()}}},delay);
+  }else if(D.phase==="decide"&&D.last&&other(D.last.by)==="p2"){
+    const doubt=cpuChooseDoubt(D,"p2");
+    const delay=1100+Math.random()*1900+(doubt?500:0);
+    if(Math.random()<0.4)later(()=>{if(G.doubt===D)showStampPop("あやしい…","p2")},delay*0.5);
+    later(()=>{if(G.doubt===D&&D.phase==="decide"){
+      if(doubtDecide(D,"p2",doubt)){
+        if(doubt){sfx("stamp");shake();vib([70,40,110])}else sfx("pop");
+        afterDoubtChange()}}},delay);
+  }
+}
+function onDoubtAct(p){
+  if(G.mode!=="online"||!G.isHost||!G.doubt||p.from!=="p2")return;
+  const act=p.act||{};let ok=false;
+  if(act.k==="place")ok=doubtPlace(G.doubt,"p2",act.ids);
+  else if(act.k==="decide")ok=doubtDecide(G.doubt,"p2",!!act.doubt);
+  if(ok){
+    if(act.k==="decide"&&act.doubt){sfx("stamp");shake();vib([70,40,110])}
+    else sfx(act.k==="place"?"flip":"pop");
+    afterDoubtChange();
+  }else sendDoubtState();
+}
+function sanitizeDoubtView(v){
+  if(!v||typeof v!=="object")return null;
+  const int=(x,lo,hi)=>{const n=Math.floor(Number(x));return Number.isFinite(n)?clamp(n,lo,hi):lo};
+  const player=x=>x==="p1"||x==="p2"?x:null;
+  const cards=x=>Array.isArray(x)?x.filter(id=>Number.isInteger(id)&&id>=0&&id<52).slice(0,52):[];
+  const phase=["place","decide","reveal","over"].includes(v.phase)?v.phase:null;
+  if(!phase||player(v.turn)===null)return null;
+  const last=v.last&&player(v.last.by)?{by:v.last.by,rankIdx:int(v.last.rankIdx,0,12),count:int(v.last.count,1,4)}:null;
+  const reveal=v.reveal&&player(v.reveal.taker)&&player(v.reveal.by)&&player(v.reveal.doubter)
+    ?{cards:cards(v.reveal.cards).slice(0,4),lie:!!v.reveal.lie,taker:v.reveal.taker,by:v.reveal.by,
+      doubter:v.reveal.doubter,rankIdx:int(v.reveal.rankIdx,0,12),count:int(v.reveal.count,1,4),
+      pileCount:int(v.reveal.pileCount,0,52)}:null;
+  return {
+    me:"p2",myHand:cards(v.myHand),oppCount:int(v.oppCount,0,52),
+    pileCount:int(v.pileCount,0,52),rankIdx:int(v.rankIdx,0,12),turn:v.turn,phase,
+    turnNo:int(v.turnNo,0,100000),last,
+    myLastCards:Array.isArray(v.myLastCards)?cards(v.myLastCards).slice(0,4):null,
+    reveal,winner:player(v.winner),
+    log:Array.isArray(v.log)?v.log.slice(-4).map(l=>({who:l?player(l.who):null,
+      text:String(l&&l.text!=null?l.text:"").slice(0,80)})):[],
+    wins:{p1:int(v.wins&&v.wins.p1,0,999),p2:int(v.wins&&v.wins.p2,0,999)},
+  };
+}
+function onDoubtState(p){
+  if(G.mode!=="online"||G.isHost)return;
+  p={view:sanitizeDoubtView(p.view)};
+  if(!p.view)return;
+  const prev=G.doubtView;
+  G.doubtView=p.view;G.inGame=true;G.mission=null;G.mini=null;
+  G.doubtWins={p1:p.view.wins.p1,p2:p.view.wins.p2};
+  G.doubtUI.pending=false;
+  if(G.screen!=="game")show("game");
+  renderDoubt(p.view);
+  if(p.view.phase==="reveal"&&(!prev||prev.phase!=="reveal")){
+    sfx("stamp");shake();vib([70,40,110]);
+  }else if(prev&&p.view.turnNo!==prev.turnNo)sfx("flip");
+  if(p.view.phase==="over"&&G.doubtUI.celebrated!==p.view.turnNo+"-"+p.view.winner){
+    G.doubtUI.celebrated=p.view.turnNo+"-"+p.view.winner;
+    if(p.view.winner===G.me){sfx("fanfare");confettiBurst(140);vib([50,50,140])}
+    else{sfx("lose");vib(90)}
+  }
+}
+function renderDoubtCurrent(){
+  const D=G.doubt;if(!D)return;
+  let perspective=G.me;
+  if(G.mode==="local")perspective=doubtActor(doubtViewFor(D,"p1",G.doubtWins));
+  const view=doubtViewFor(D,perspective,G.doubtWins);
+  G.doubtView=view;
+  renderDoubt(view);
+}
+function toggleDoubtCard(btn,id){
+  const view=G.doubtView;if(!view||view.phase!=="place")return;
+  const actor=doubtActor(view);
+  if(G.mode!=="local"&&actor!==G.me)return;
+  const sel=G.doubtUI.selected,idx=sel.indexOf(id);
+  if(idx>=0){sel.splice(idx,1);btn.classList.remove("sel");sfx("tap")}
+  else{
+    if(sel.length>=4){toast("出せるのは4枚まで!");sfx("bad");return}
+    sel.push(id);btn.classList.add("sel");sfx("pop");vib(20);
+  }
+  const placeBtn=$("#doubt-place-btn");
+  if(placeBtn){
+    placeBtn.disabled=sel.length===0;
+    placeBtn.textContent=sel.length?`「${RANKS[view.rankIdx]}」を${sel.length}枚出す!`:"カードを選んでね";
+  }
+}
+function doubtPlaceUI(){
+  const view=G.doubtView;if(!view||view.phase!=="place"||G.doubtUI.pending)return;
+  const ids=G.doubtUI.selected.slice();
+  if(ids.length<1||ids.length>4){toast("1〜4枚選んでね");return}
+  if(G.mode==="online"&&!G.isHost){
+    G.doubtUI.pending=true;G.doubtUI.selected=[];
+    sendOnly("doubt-act",{act:{k:"place",ids}});
+    renderDoubt(view);return;
+  }
+  const actor=G.mode==="local"?view.turn:G.me;
+  if(doubtPlace(G.doubt,actor,ids)){
+    G.doubtUI.selected=[];sfx("flip");vib(35);afterDoubtChange();
+  }
+}
+function doubtDecideUI(doubt){
+  const view=G.doubtView;if(!view||view.phase!=="decide"||G.doubtUI.pending)return;
+  if(G.mode==="online"&&!G.isHost){
+    G.doubtUI.pending=true;
+    sendOnly("doubt-act",{act:{k:"decide",doubt}});
+    renderDoubt(view);return;
+  }
+  const actor=G.mode==="local"?other(view.last.by):G.me;
+  if(doubtDecide(G.doubt,actor,doubt)){
+    if(doubt){sfx("stamp");shake();vib([70,40,110])}else sfx("pop");
+    afterDoubtChange();
+  }
+}
+function pcardHTML(id,opts){
+  opts=opts||{};
+  const suit=SUITS[cardSuit(id)],rank=RANKS[cardRank(id)];
+  const cls=["pcard",suit.red?"red":"",opts.cls||""].join(" ");
+  const inner=`<span class="corner">${rank}<small>${suit.ch}</small></span><span class="suit-big">${suit.ch}</span><span class="corner br">${rank}<small>${suit.ch}</small></span>`;
+  if(opts.button)return `<button class="${cls}" data-act="doubt-card" data-v="${id}" ${opts.disabled?"disabled":""} ${opts.style?`style="${opts.style}"`:""} aria-label="${rank}${suit.ch}">${inner}</button>`;
+  return `<div class="${cls}" ${opts.style?`style="${opts.style}"`:""}>${inner}</div>`;
+}
+function renderDoubt(view){
+  $("#timerbar").style.display="none";setStampbar("doubt");
+  $("#hud").style.flexWrap="nowrap";$("#role-banner").style.fontSize="15px";
+  const opp=other(view.me),actor=doubtActor(view);
+  const myTurn=actor===view.me&&(view.phase==="place"||view.phase==="decide");
+  $("#hud").innerHTML=`<span class="mission-no">ダウト</span>
+    <span class="partner-status">${G.mode==="online"?`<span class="dot ${G.partnerOnline?"":"off"}"></span>${esc(G.names[opp])}`:G.mode==="solo"?"CPU戦":"1台で2人"}</span>
+    <span class="doubt-wins" style="margin-left:auto">通算 ${view.wins.p1}勝 - ${view.wins.p2}勝</span>`;
+  const banner=$("#role-banner");
+  /* local pass-and-play cover */
+  const coverKey=view.turnNo+"-"+view.phase+"-"+actor;
+  if(G.mode==="local"&&(view.phase==="place"||view.phase==="decide")&&G.doubtUI.coverKey!==coverKey){
+    banner.className="role-banner both";
+    banner.innerHTML=`<span class="who">交代</span> スマホを渡してね（手札は隠れてるよ）`;
+    const panels=$("#panels");panels.className="";
+    panels.innerHTML=`<div class="panel doubt-panel"><div class="doubt-cover">
+      <div class="big-back">?</div>
+      <h2 style="font-size:30px">${esc(G.names[actor])}の番</h2>
+      <div style="font-weight:800;line-height:1.6">${view.phase==="place"
+        ?`「${RANKS[view.rankIdx]}」を出す番だよ`
+        :`${esc(G.names[view.last.by])}が「${RANKS[view.last.rankIdx]}」を${view.last.count}枚出した。<br>ダウトするか決めてね`}</div>
+      <div class="small-note">場のカード ${view.pileCount}枚 ／ ${esc(G.names.p1)} ${view.me==="p1"?view.myHand.length:view.oppCount}枚 ・ ${esc(G.names.p2)} ${view.me==="p2"?view.myHand.length:view.oppCount}枚</div>
+      <button class="btn red" data-act="doubt-uncover" data-v="${coverKey}" style="max-width:340px">${esc(G.names[actor])}だよ、見る!</button>
+    </div></div>`;
+    return;
+  }
+  if(G.doubtUI.selKey!==coverKey){G.doubtUI.selKey=coverKey;G.doubtUI.selected=[]}
+  let bannerText,bannerCls="both";
+  if(view.phase==="over"){bannerText=`${esc(G.names[view.winner])}の勝ち!`}
+  else if(view.phase==="reveal"){bannerCls="a";bannerText=view.reveal.lie?"ウソだった!!":"本当だった!!"}
+  else if(view.phase==="place"){
+    bannerText=G.mode==="local"||actor===view.me
+      ?`${G.mode==="local"?esc(G.names[actor]):"あなた"}の番 ― 「${RANKS[view.rankIdx]}」を1〜4枚（ウソOK）`
+      :`${esc(G.names[actor])}が「${RANKS[view.rankIdx]}」を出す番…`;
+    bannerCls=actor==="p1"?"a":"b";
+  }else{
+    bannerText=G.mode==="local"||actor===view.me
+      ?`${esc(G.names[view.last.by])}の「${RANKS[view.last.rankIdx]}」${view.last.count}枚…ダウトする?`
+      :`${esc(G.names[actor])}がダウトするか考え中…`;
+    bannerCls=actor==="p1"?"a":"b";
+  }
+  banner.className="role-banner "+bannerCls;
+  banner.innerHTML=`<span class="who">${view.phase==="over"?"結果":view.phase==="reveal"?"ダウト!":"番"}</span> ${bannerText}`;
+  const fanCount=Math.min(view.oppCount,14);
+  const fan=Array.from({length:fanCount},(_,i)=>`<span class="card-back ${opp==="p2"?"":"red"}"></span>`).join("");
+  const declared=view.last?view.last.rankIdx:view.rankIdx;
+  let center="";
+  if(view.phase==="reveal"&&view.reveal){
+    const r=view.reveal;
+    center=`<div style="flex:1;text-align:center">
+      <div style="font-family:'Zen Maru Gothic';font-weight:900;font-size:24px;color:${r.lie?"var(--red)":"var(--teal)"}">
+        ${r.lie?"ウソだった!!":"本当だった!!"}</div>
+      <div class="reveal-cards">${r.cards.map((id,i)=>pcardHTML(id,{
+        cls:cardRank(id)!==r.rankIdx?"lie":"truth",style:`animation-delay:${i*0.13}s`})).join("")}</div>
+      <div style="font-weight:900">${esc(G.names[r.taker])}が場の${r.pileCount}枚を引き取る…</div>
+    </div>`;
+  }else if(view.phase==="over"){
+    center=`<div style="flex:1;text-align:center">
+      <div style="font-family:'Zen Maru Gothic';font-weight:900;font-size:38px;line-height:1.25">${esc(G.names[view.winner])}の勝ち!</div>
+      <div style="font-weight:900;margin-top:4px">通算 ${esc(G.names.p1)} ${view.wins.p1}勝 - ${view.wins.p2}勝 ${esc(G.names.p2)}</div>
+    </div>`;
+  }else{
+    center=`<div class="pile-stack">${view.pileCount?'<span class="card-back red"></span><span class="card-back"></span><span class="card-back red"></span>':""}
+        <span class="pile-count">場 ${view.pileCount}枚</span></div>
+      <div style="flex:1;text-align:center">
+        <div style="font-weight:900;font-size:14px">${view.last?`${esc(G.names[view.last.by])}が出した宣言`:"次に出す宣言"}</div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-top:4px">
+          <span class="declared-rank">${RANKS[declared]}</span>
+          ${view.last?`<span style="font-family:'Zen Maru Gothic';font-weight:900;font-size:26px">× ${view.last.count}枚</span>`:""}
+        </div>
+        ${view.myLastCards&&view.phase==="decide"?`<div class="small-note" style="margin-top:6px">あなたが本当に出したのは ${view.myLastCards.map(id=>RANKS[cardRank(id)]+SUITS[cardSuit(id)].ch).join(" ")}</div>`:""}
+      </div>`;
+  }
+  const logHTML=view.log.slice(-2).map(l=>{
+    if(!l.who)return `<div class="chat-bubble you" style="margin:0 auto">${esc(l.text)}</div>`;
+    const mine=l.who===view.me&&G.mode!=="local";
+    return `<div class="chat-bubble ${mine?"me":"you"}">${esc(G.names[l.who])}：${esc(l.text)}</div>`;
+  }).join("");
+  const hideHand=G.mode==="local"&&view.phase==="reveal";
+  const canPick=view.phase==="place"&&myTurn&&!G.doubtUI.pending;
+  const handHTML=hideHand
+    ?`<div class="doubt-wait" style="flex:1;display:flex;align-items:center;justify-content:center">手札は隠れてるよ</div>`
+    :`<div class="doubt-hand">${view.myHand.map((id,i)=>pcardHTML(id,{
+        button:true,disabled:!canPick,
+        cls:(G.doubtUI.selected.includes(id)?"sel":"")+(view.turnNo===0&&view.phase==="place"?" deal":""),
+        style:view.turnNo===0?`animation-delay:${Math.min(i*0.035,0.7)}s`:""})).join("")}</div>`;
+  let actions="";
+  if(view.phase==="over"){
+    if(G.mode==="online"&&!G.isHost){
+      actions=`<div class="doubt-actions">
+        <button class="btn red" data-act="doubt-rematch-req">もう一回!（ホストに伝える）</button>
+        <button class="btn" data-act="quit-to-title">タイトルへ</button></div>`;
+    }else{
+      actions=`<div class="doubt-actions">
+        <button class="btn red" data-act="doubt-rematch">もう一回!</button>
+        ${G.mode==="online"?`<button class="btn teal" data-act="host-mini-menu">ミニゲーム</button>`:""}
+        <button class="btn" data-act="quit-to-title">タイトルへ</button></div>`;
+    }
+  }else if(view.phase==="reveal"){
+    actions=`<div class="doubt-wait">${view.reveal.lie?"見破った!":"ダウト失敗…"}</div>`;
+  }else if(G.doubtUI.pending){
+    actions=`<div class="doubt-wait">送信中<span class="waiting-dots"></span></div>`;
+  }else if(view.phase==="place"&&myTurn){
+    actions=`<div class="doubt-actions">
+      <button class="btn red" id="doubt-place-btn" data-act="doubt-place" ${G.doubtUI.selected.length?"":"disabled"}>
+        ${G.doubtUI.selected.length?`「${RANKS[view.rankIdx]}」を${G.doubtUI.selected.length}枚出す!`:"カードを選んでね"}</button></div>
+      <div class="small-note">本当の「${RANKS[view.rankIdx]}」じゃなくてもOK。バレなければ勝ち!</div>`;
+  }else if(view.phase==="decide"&&myTurn){
+    actions=`<div class="doubt-actions">
+      <button class="btn doubt-big" data-act="doubt-decide" data-v="doubt">ダウト!</button>
+      <button class="btn teal" data-act="doubt-decide" data-v="pass" style="font-size:21px">スルー</button></div>
+      <div class="small-note">ウソなら相手が、本当なら自分が場の${view.pileCount}枚を引き取る</div>`;
+  }else{
+    actions=`<div class="doubt-wait">${esc(G.names[actor])}が考え中<span class="waiting-dots"></span><br>
+      <span class="small-note">スタンプで揺さぶろう</span></div>`;
+  }
+  const panels=$("#panels");panels.className="";
+  panels.innerHTML=`<div class="panel doubt-panel">
+    <div class="doubt-opp">
+      <div class="avatar ${opp}" style="width:38px;height:38px;font-size:18px">${esc((G.names[opp]||"?").slice(0,1))}</div>
+      <div style="font-weight:900;white-space:nowrap">${esc(G.names[opp])}<br><span class="small-note">${view.oppCount}枚</span></div>
+      <div class="doubt-fan">${fan}</div>
+    </div>
+    <div class="doubt-center">${center}</div>
+    <div class="rank-cycle">${RANKS.map((r,i)=>`<span class="${i===view.rankIdx&&view.phase!=="over"?"now":""}">${r}</span>`).join("")}</div>
+    <div class="doubt-log">${logHTML}</div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <span style="font-weight:900">${G.mode==="local"?esc(G.names[view.me]):"あなた"}の手札 ${view.myHand.length}枚</span>
+      ${canPick?`<span class="chip" style="background:#FFF0C2">タップで選ぶ（4枚まで）</span>`:""}
+    </div>
+    ${handHTML}
+    ${actions}
+  </div>`;
+  if(canPick){
+    const handEl=panels.querySelector(".doubt-hand");
+    const idx=view.myHand.findIndex(id=>cardRank(id)===view.rankIdx);
+    if(handEl&&idx>4){
+      const cardEl=handEl.children[idx];
+      if(cardEl)handEl.scrollTop=Math.max(0,cardEl.offsetTop-handEl.offsetTop-12);
+    }
+  }
+}
+
 /* ================= input handling ================= */
 let lastTapSend=0;
 function setNamesSoloLocal(){
@@ -2107,11 +2634,11 @@ function setNamesSoloLocal(){
   G.names.p2=G.mode==="solo"?"CPUの相方":"プレイヤー2";
 }
 function quitToTitle(){
-  G.epoch++;G.inGame=false;G.mission=null;G.mini=null;G.paused=false;
+  G.epoch++;G.inGame=false;G.mission=null;G.mini=null;G.doubt=null;G.doubtView=null;G.doubtSession=false;G.paused=false;
   $("#pause-banner").classList.remove("on");
   $("#ov-intro").classList.remove("on");$("#ov-stamp").classList.remove("on");
   if(G.mode==="online")leaveChannel();
-  G.mode=null;G.room=null;G.pendingMini=false;
+  G.mode=null;G.room=null;G.pendingMini=false;G.pendingDoubt=false;
   show("title");
 }
 document.addEventListener("pointerdown",()=>ac(),{once:true});
@@ -2125,6 +2652,29 @@ document.addEventListener("click",e=>{
     case "start-local":G.mode="local";G.me="p1";G.isHost=true;setNamesSoloLocal();sfx("good");startRun();break;
     case "start-solo":G.mode="solo";G.me="p1";G.isHost=true;setNamesSoloLocal();sfx("good");startRun();break;
     case "go-mini":$("#ov-mini-mode").classList.add("on");break;
+    case "go-doubt":$("#ov-doubt-mode").classList.add("on");break;
+    case "doubt-mode-close":$("#ov-doubt-mode").classList.remove("on");break;
+    case "doubt-mode":{
+      $("#ov-doubt-mode").classList.remove("on");
+      G.doubtWins={p1:0,p2:0};G.doubtStarter="p1";G.doubtSession=true;
+      if(v==="online"){G.pendingDoubt=true;show("online")}
+      else{G.mode=v;G.me="p1";G.isHost=true;setNamesSoloLocal();
+        if(v==="solo")G.names.p2="CPU";
+        sfx("good");startDoubtMatch()}
+      break;
+    }
+    case "host-start-doubt":
+      if(G.partnerOnline&&G.myReady&&G.partnerReady){
+        if(!G.doubtSession){G.doubtWins={p1:0,p2:0};G.doubtStarter="p1";G.doubtSession=true}
+        sfx("good");startDoubtMatch();
+      }break;
+    case "doubt-card":toggleDoubtCard(btn,Number(v));break;
+    case "doubt-place":doubtPlaceUI();break;
+    case "doubt-decide":doubtDecideUI(v==="doubt");break;
+    case "doubt-uncover":
+      G.doubtUI.coverKey=v;G.doubtUI.selected=[];sfx("flip");renderDoubtCurrent();break;
+    case "doubt-rematch":sfx("good");startDoubtMatch();break;
+    case "doubt-rematch-req":sendOnly("rematch-req",{text:"ダウトもう一回!"});toast("ホストに伝えた!");sfx("hint");break;
     case "mini-mode-close":$("#ov-mini-mode").classList.remove("on");break;
     case "mini-mode":{
       $("#ov-mini-mode").classList.remove("on");
