@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>たんじょうびボード</title>
+<meta name="description" content="みんなの誕生日カードを集めて、当日にまとめて届けるボードです。">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#3a2a20;--paper:#fffaf0;--pink:#ff8fab;--pinkd:#e75480;--yellow:#ffd166;--mint:#8fd6b4;--sky:#8ecae6;--coral:#ff9e7d;--lav:#cdb4f0}
+body{margin:0;color:var(--ink);font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;
+background:#fff3d9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Ccircle cx='8' cy='10' r='3' fill='%23ffd9a0'/%3E%3Ccircle cx='38' cy='34' r='3' fill='%23ffc4d1'/%3E%3Crect x='24' y='6' width='7' height='3' rx='1.5' fill='%23a8dcc0' transform='rotate(24 27 7)'/%3E%3C/svg%3E")}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 120px}
+header{text-align:center;padding:26px 8px 6px}
+.logo{display:inline-block;background:var(--pink);border:3px solid var(--ink);border-radius:18px;
+padding:8px 20px;font-size:26px;font-weight:900;letter-spacing:.04em;box-shadow:0 4px 0 var(--ink);transform:rotate(-1.5deg)}
+.sub{margin:14px 0 0;font-weight:700;line-height:1.6}
+h1{font-size:24px;line-height:1.45;margin:18px 0 8px;text-align:center}
+h2{font-size:19px;margin:24px 0 10px}
+p{line-height:1.7}
+.panel{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:18px;margin:16px 0;box-shadow:0 4px 0 rgba(58,42,32,.25)}
+label{display:block;font-weight:900;margin:16px 0 6px}
+label:first-child{margin-top:0}
+input[type=text],input[type=date],textarea{width:100%;font:inherit;font-size:17px;padding:13px 14px;
+border:3px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical;line-height:1.6}
+.count{text-align:right;font-size:13px;font-weight:700;color:#8a6f5c;margin-top:4px}
+.btn{display:block;width:100%;min-height:56px;border:3px solid var(--ink);border-radius:16px;
+background:var(--pink);color:var(--ink);font:inherit;font-size:18px;font-weight:900;cursor:pointer;
+box-shadow:0 5px 0 var(--ink);padding:12px 16px;text-align:center;text-decoration:none}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn:disabled{opacity:.45}
+.btn.yellow{background:var(--yellow)}.btn.mint{background:var(--mint)}.btn.sky{background:var(--sky)}
+.btn.white{background:#fff}.btn.small{min-height:48px;font-size:15px;padding:9px 12px}
+.btn.danger{background:#ffb3ab}
+.bottombar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+background:#fff3d9;border-top:3px solid var(--ink);z-index:20}
+.bottombar .inner{max-width:528px;margin:0 auto}
+.note{font-size:14px;font-weight:700;color:#7a5c48;line-height:1.7}
+.err{background:#ffe1de;border:3px solid #c0392b;color:#8e2418;border-radius:14px;padding:12px 14px;font-weight:800;margin:14px 0;line-height:1.6}
+.steps{display:grid;gap:10px;margin:16px 0}
+.step{display:flex;gap:12px;align-items:flex-start;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:13px 14px;font-weight:800;line-height:1.55}
+.step b{flex:0 0 32px;height:32px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);display:grid;place-items:center}
+.linkbox{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:14px;margin:14px 0}
+.linkbox h3{margin:0 0 4px;font-size:17px}
+.linkurl{word-break:break-all;font-size:13px;background:#fff6e5;border:2px dashed #c9a87c;border-radius:10px;padding:9px;margin:10px 0;line-height:1.5}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.countdown{display:flex;justify-content:center;gap:8px;margin:16px 0}
+.cd{background:#fff;border:3px solid var(--ink);border-radius:14px;min-width:68px;padding:8px 4px;text-align:center;box-shadow:0 3px 0 var(--ink)}
+.cd b{display:block;font-size:26px}.cd span{font-size:12px;font-weight:900}
+.designs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.design{border:3px solid var(--ink);border-radius:16px;padding:10px 4px 7px;cursor:pointer;font:inherit;font-weight:900;font-size:13px;color:var(--ink)}
+.design svg{width:52px;height:52px;display:block;margin:0 auto 4px}
+.design.sel{outline:4px solid var(--ink);outline-offset:-8px;transform:rotate(-1deg)}
+.stamps{display:flex;gap:8px;flex-wrap:wrap}
+.stamp{width:52px;height:52px;border:3px solid var(--ink);border-radius:50%;background:#fff;cursor:pointer;padding:7px}
+.stamp svg{width:100%;height:100%}
+.stamp.sel{background:var(--yellow)}
+.card{border:3px solid var(--ink);border-radius:18px;padding:16px;box-shadow:0 4px 0 rgba(58,42,32,.3);position:relative;overflow:hidden}
+.card .art{text-align:center}.card .art svg{width:96px;height:96px}
+.card .msg{white-space:pre-wrap;word-break:break-word;line-height:1.75;font-size:16px;font-weight:700;margin:10px 0}
+.card .from{text-align:right;font-weight:900}
+.card .stampmark{position:absolute;top:10px;right:10px;width:38px;height:38px;background:#fff;border:3px solid var(--ink);border-radius:50%;padding:5px}
+.card .stampmark svg{width:100%;height:100%}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.grid .card{cursor:pointer;padding:12px}
+.grid .card .art svg{width:64px;height:64px}
+.grid .card .msg{font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.grid .card:active{transform:scale(.97)}
+.envelopes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0}
+.env{width:58px;height:42px;background:#fff;border:3px solid var(--ink);border-radius:8px;position:relative}
+.env:before{content:"";position:absolute;left:4px;right:4px;top:3px;height:20px;border-bottom:3px solid var(--ink);
+border-radius:0 0 50% 50%;background:var(--pink)}
+.bigopen{width:100%;border:3px solid var(--ink);border-radius:22px;background:var(--pink);padding:30px 16px;
+font:inherit;font-size:22px;font-weight:900;color:var(--ink);cursor:pointer;box-shadow:0 6px 0 var(--ink)}
+.bigopen:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
+.overlay{position:fixed;inset:0;background:rgba(58,42,32,.55);z-index:40;display:grid;place-items:center;padding:18px}
+.overlay .sheet{width:100%;max-width:460px;max-height:88vh;overflow:auto}
+@keyframes pop{0%{transform:scale(.6) rotate(-3deg);opacity:0}70%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .38s ease-out}
+.thanks{margin-top:12px}
+.owner-card{display:flex;gap:10px;align-items:flex-start;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:12px;margin:10px 0}
+.owner-card .grow{flex:1;min-width:0}.owner-card .msg{white-space:pre-wrap;word-break:break-word;line-height:1.6;font-weight:700}
+.del{flex:0 0 auto;border:3px solid var(--ink);border-radius:12px;background:#ffb3ab;font:inherit;font-weight:900;padding:9px 11px;cursor:pointer}
+.toggle-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:2px dashed #d8bd97;font-weight:900;line-height:1.5}
+.toggle-row:last-child{border-bottom:none}
+.pill{flex:0 0 auto;border:3px solid var(--ink);border-radius:999px;background:#fff;font:inherit;font-weight:900;padding:9px 14px;cursor:pointer;min-height:48px}
+.pill.on{background:var(--mint)}
+.confetti{position:fixed;top:-14px;width:10px;height:16px;z-index:60;pointer-events:none;border-radius:2px}
+@keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
+.center{text-align:center}.mt{margin-top:16px}
+@media(max-width:380px){.cd{min-width:58px}.grid{gap:9px}}
+</style></head>
+<body><div class="wrap">
+<header><div class="logo">たんじょうびボード</div></header>
+<main id="app"><p class="center" style="font-weight:900;margin-top:40px">読み込み中…</p></main>
+</div><div id="bottom"></div>
+<script>
+"use strict";
+const SB_URL="https://xunkyagzlxnxksviysez.supabase.co";
+const SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh1bmt5YWd6bHhueGtzdml5c2V6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwMDE4MTQsImV4cCI6MjExMDU3NzgxNH0.MUNpUMMIb-fvadXh-ZLCfIZUnxVNLEiDTJqzP1jQjhc";
+const app=document.getElementById("app"),bottom=document.getElementById("bottom");
+const q=new URLSearchParams(location.search);
+const DESIGNS={
+ cake:{name:"ケーキ",bg:"#ffe0ea",svg:'<svg viewBox="0 0 100 100"><g stroke="#3a2a20" stroke-width="4" stroke-linejoin="round"><rect x="14" y="58" width="72" height="28" rx="6" fill="#fff"/><rect x="14" y="58" width="72" height="12" fill="#ff8fab"/><rect x="26" y="38" width="48" height="22" rx="5" fill="#fff3d9"/><path d="M26 43q6 8 12 0q6 8 12 0q6 8 12 0q6 8 12 0v-5H26z" fill="#e75480"/><rect x="46" y="18" width="8" height="18" fill="#8ecae6"/><ellipse cx="50" cy="13" rx="5" ry="7" fill="#ffd166"/></g></svg>'},
+ balloon:{name:"ふうせん",bg:"#dff2fd",svg:'<svg viewBox="0 0 100 100"><g stroke="#3a2a20" stroke-width="4"><ellipse cx="34" cy="34" rx="20" ry="25" fill="#ff8fab"/><ellipse cx="66" cy="28" rx="18" ry="23" fill="#ffd166"/><path d="M34 60q-4 12 3 18M66 52q5 12-2 20" fill="none" stroke-linecap="round"/><circle cx="27" cy="26" r="4" fill="#fff" stroke="none"/><circle cx="59" cy="20" r="4" fill="#fff" stroke="none"/></g></svg>'},
+ gift:{name:"プレゼント",bg:"#dcf5e6",svg:'<svg viewBox="0 0 100 100"><g stroke="#3a2a20" stroke-width="4" stroke-linejoin="round"><rect x="18" y="42" width="64" height="44" rx="5" fill="#8fd6b4"/><rect x="12" y="30" width="76" height="16" rx="5" fill="#ff8fab"/><rect x="44" y="30" width="12" height="56" fill="#ffd166"/><circle cx="38" cy="20" r="10" fill="none"/><circle cx="62" cy="20" r="10" fill="none"/></g></svg>'},
+ flower:{name:"おはな",bg:"#f0e4fd",svg:'<svg viewBox="0 0 100 100"><g stroke="#3a2a20" stroke-width="4"><path d="M50 52v34M50 70q-16 2-20-12M50 76q16 2 20-12" fill="none" stroke="#2e9e62" stroke-linecap="round"/><g fill="#ff8fab"><circle cx="50" cy="24" r="13"/><circle cx="30" cy="38" r="13"/><circle cx="70" cy="38" r="13"/><circle cx="38" cy="54" r="13"/><circle cx="62" cy="54" r="13"/></g><circle cx="50" cy="41" r="11" fill="#ffd166"/></g></svg>'},
+ star:{name:"ほし",bg:"#fff3c4",svg:'<svg viewBox="0 0 100 100"><g stroke="#3a2a20" stroke-width="4" stroke-linejoin="round"><path d="M50 8l12 27 29 3-22 19 7 29-26-16-26 16 7-29L9 38l29-3z" fill="#ffd166"/><circle cx="41" cy="47" r="3.5" fill="#3a2a20" stroke="none"/><circle cx="59" cy="47" r="3.5" fill="#3a2a20" stroke="none"/><path d="M42 58q8 7 16 0" fill="none" stroke-linecap="round"/></g></svg>'},
+ confetti:{name:"クラッカー",bg:"#ffe4d6",svg:'<svg viewBox="0 0 100 100"><g stroke="#3a2a20" stroke-width="4" stroke-linecap="round"><path d="M30 88L52 46l18 12-14 34z" fill="#ff9e7d" stroke-linejoin="round"/><path d="M52 46l26-26M62 54l28-12M46 40L34 12M58 44L58 12" fill="none"/><circle cx="86" cy="16" r="5" fill="#ff8fab"/><circle cx="28" cy="10" r="5" fill="#8ecae6"/><rect x="82" y="34" width="10" height="6" fill="#8fd6b4" transform="rotate(30 87 37)"/></g></svg>'}
+};
+const STAMPS={
+ heart:'<svg viewBox="0 0 100 100"><path d="M50 84C20 62 12 44 12 31 12 18 22 10 33 10c8 0 14 4 17 10 3-6 9-10 17-10 11 0 21 8 21 21 0 13-8 31-38 53z" fill="#e75480" stroke="#3a2a20" stroke-width="6" stroke-linejoin="round"/></svg>',
+ sparkle:'<svg viewBox="0 0 100 100"><path d="M50 6l9 35 35 9-35 9-9 35-9-35-35-9 35-9z" fill="#ffd166" stroke="#3a2a20" stroke-width="6" stroke-linejoin="round"/></svg>',
+ flower:'<svg viewBox="0 0 100 100"><g fill="#ff8fab" stroke="#3a2a20" stroke-width="5"><circle cx="50" cy="24" r="16"/><circle cx="26" cy="46" r="16"/><circle cx="74" cy="46" r="16"/><circle cx="36" cy="72" r="16"/><circle cx="64" cy="72" r="16"/></g><circle cx="50" cy="50" r="13" fill="#ffd166" stroke="#3a2a20" stroke-width="5"/></svg>',
+ music:'<svg viewBox="0 0 100 100"><g fill="#8ecae6" stroke="#3a2a20" stroke-width="5"><path d="M38 78V24l44-10v52" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="28" cy="80" rx="13" ry="10"/><ellipse cx="72" cy="68" rx="13" ry="10"/></g></svg>',
+ smile:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#ffd166" stroke="#3a2a20" stroke-width="6"/><circle cx="35" cy="42" r="4.5" fill="#3a2a20"/><circle cx="65" cy="42" r="4.5" fill="#3a2a20"/><path d="M32 60q18 16 36 0" fill="none" stroke="#3a2a20" stroke-width="6" stroke-linecap="round"/><circle cx="24" cy="57" r="6" fill="#ff8fab"/><circle cx="76" cy="57" r="6" fill="#ff8fab"/></svg>',
+ crown:'<svg viewBox="0 0 100 100"><path d="M12 76l-4-44 24 18L50 16l18 34 24-18-4 44z" fill="#ffd166" stroke="#3a2a20" stroke-width="6" stroke-linejoin="round"/><rect x="14" y="76" width="72" height="12" rx="4" fill="#ff8fab" stroke="#3a2a20" stroke-width="5"/></svg>'
+};
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function clearBottom(){bottom.innerHTML=""}
+function setBottom(btn){clearBottom();const bar=el("div","bottombar"),inner=el("div","inner");inner.appendChild(btn);bar.appendChild(inner);bottom.appendChild(bar)}
+function showError(msg){const e=el("div","err",msg);app.prepend(e);e.scrollIntoView({behavior:"smooth",block:"center"})}
+async function rpc(fn,args){
+ const r=await fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",
+  headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},
+  body:JSON.stringify(args||{})});
+ const data=await r.json().catch(()=>null);
+ if(!r.ok)throw new Error((data&&(data.message||data.hint))||("通信エラー ("+r.status+")"));
+ return data;
+}
+async function sha256hex(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));
+ return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function randomToken(){const a=new Uint8Array(24);crypto.getRandomValues(a);
+ return [...a].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function baseUrl(){return location.origin+location.pathname}
+function linkFor(id,mode,token){return baseUrl()+"?b="+encodeURIComponent(id)+"&mode="+mode+"&t="+encodeURIComponent(token)}
+function fmtDate(d){const[y,m,dd]=String(d).split("-").map(Number);return y+"年"+m+"月"+dd+"日"}
+function birthdayStartMs(d){const[y,m,dd]=String(d).split("-").map(Number);return Date.UTC(y,m-1,dd)-9*3600*1000}
+function countdownEl(birthday){
+ const box=el("div","countdown");const parts={};
+ ["日","時間","分","秒"].forEach(u=>{const c=el("div","cd");const b=el("b","","0");c.append(b,el("span","",u));box.appendChild(c);parts[u]=b});
+ function tick(){let diff=Math.max(0,birthdayStartMs(birthday)-Date.now());
+  const d=Math.floor(diff/864e5),h=Math.floor(diff/36e5)%24,m=Math.floor(diff/6e4)%60,s=Math.floor(diff/1e3)%60;
+  parts["日"].textContent=d;parts["時間"].textContent=h;parts["分"].textContent=m;parts["秒"].textContent=s;
+  if(diff>0)setTimeout(tick,1000)}
+ tick();return box;
+}
+async function copyText(t,btn){
+ try{await navigator.clipboard.writeText(t)}
+ catch(e){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();
+  document.execCommand("copy");ta.remove()}
+ const old=btn.textContent;btn.textContent="コピーしたよ！";setTimeout(()=>btn.textContent=old,1600);
+}
+function linkBox(title,desc,url,shareText){
+ const box=el("div","linkbox");box.append(el("h3","",title),el("div","note",desc),el("div","linkurl",url));
+ const row=el("div","row");
+ const cp=el("button","btn small yellow","リンクをコピー");cp.onclick=()=>copyText(url,cp);
+ const sh=el("a","btn small mint","LINEで送る");
+ sh.href="https://line.me/R/msg/text/?"+encodeURIComponent(shareText+"\n"+url);
+ sh.target="_blank";sh.rel="noopener";
+ row.append(cp,sh);box.appendChild(row);return box;
+}
+function confettiBurst(n){
+ const colors=["#ff8fab","#ffd166","#8fd6b4","#8ecae6","#ff9e7d","#cdb4f0"];
+ for(let i=0;i<(n||70);i++){const c=el("div","confetti");
+  c.style.left=Math.random()*100+"vw";c.style.background=colors[i%colors.length];
+  c.style.animation="fall "+(2.2+Math.random()*1.8)+"s ease-in "+(Math.random()*.5)+"s forwards";
+  document.body.appendChild(c);setTimeout(()=>c.remove(),4800)}
+}
+function cardEl(card,full){
+ const d=DESIGNS[card.design]||DESIGNS.cake;
+ const c=el("div","card");c.style.background=d.bg;
+ const st=el("div","stampmark");st.innerHTML=STAMPS[card.stamp]||STAMPS.heart;c.appendChild(st);
+ const art=el("div","art");art.innerHTML=d.svg;c.appendChild(art);
+ c.append(el("div","msg",card.message),el("div","from","— "+card.sender));
+ return c;
+}
+/* ---------- create ---------- */
+function viewCreate(){
+ clearBottom();app.innerHTML="";
+ app.append(el("p","sub center","みんなのカードを集めて、誕生日の日にまとめて届けよう。"));
+ const steps=el("div","steps");
+ [["ボードを作る","主役の名前と誕生日を入れるだけ"],
+  ["投稿リンクをみんなに送る","友達がカードを書いて送れる"],
+  ["当日に受取リンクを本人へ","誕生日になるとカードが開くよ"]]
+ .forEach((s,i)=>{const st=el("div","step");st.append(el("b","",String(i+1)));
+  const t=el("div");t.append(el("div","",s[0]),el("div","note",s[1]));st.appendChild(t);steps.appendChild(st)});
+ app.appendChild(steps);
+ const panel=el("div","panel");
+ const name=el("input");name.type="text";name.maxLength=20;name.placeholder="例：さくら";
+ const date=el("input");date.type="date";
+ const creator=el("input");creator.type="text";creator.maxLength=20;creator.placeholder="例：たろう（空欄でもOK）";
+ panel.append(el("label","","主役の名前"),name,el("label","","誕生日"),date,
+  el("label","","作る人の名前（任意）"),creator);
+ app.appendChild(panel);
+ const btn=el("button","btn","ボードを作る");
+ btn.onclick=async()=>{
+  if(!name.value.trim())return showError("主役の名前を入れてね");
+  if(!date.value)return showError("誕生日を選んでね");
+  btn.disabled=true;btn.textContent="作ってるよ…";
+  try{
+   const owner=randomToken();
+   const post=await sha256hex(owner+":post:v1"),view=await sha256hex(owner+":view:v1");
+   const res=await rpc("bc_create",{p_recipient:name.value.trim(),p_birthday:date.value,
+    p_creator:creator.value.trim(),p_post_hash:await sha256hex(post),
+    p_view_hash:await sha256hex(view),p_owner_hash:await sha256hex(owner)});
+   showLinks(res.id,name.value.trim(),date.value,post,view,owner,true);
+  }catch(e){btn.disabled=false;btn.textContent="ボードを作る";showError("作れなかった… "+e.message)}
+ };
+ setBottom(btn);
+}
+function showLinks(id,recipient,birthday,post,view,owner,justCreated){
+ clearBottom();app.innerHTML="";window.scrollTo(0,0);
+ if(justCreated){confettiBurst(50);app.append(el("h1","","ボードができたよ！"))}
+ else app.append(el("h1","",recipient+"さんのボード"));
+ app.append(el("p","center note",fmtDate(birthday)+" が誕生日。リンクは3つあるよ。送る相手を間違えないでね。"));
+ app.append(
+  linkBox("① みんなに送る投稿リンク","友達に送って、カードを書いてもらおう",linkFor(id,"post",post),
+    recipient+"さんの誕生日カードを書いてね！"),
+  linkBox("② 本人に送る受取リンク","誕生日の日に本人へ送ろう。当日までは中身は見えないよ",linkFor(id,"view",view),
+    "誕生日おめでとう！カードを開いてね"),
+  linkBox("③ 作った人用 管理リンク","自分だけのリンク。カードの確認や削除ができる。大事に保管してね",linkFor(id,"owner",owner),
+    "たんじょうびボード管理リンク"));
+ const again=el("button","btn white mt","新しいボードを作る");
+ again.onclick=()=>{history.replaceState(null,"",baseUrl());viewCreate()};
+ app.appendChild(again);
+}
+/* ---------- post ---------- */
+async function viewPost(id,token){
+ clearBottom();
+ let info;
+ try{info=await rpc("bc_post_info",{p_board:id,p_token:token})}
+ catch(e){app.innerHTML="";app.append(el("h1","","リンクが見つからないよ"),
+  el("p","center note","リンクが間違っているか、ボードが削除されたみたい。"));return}
+ app.innerHTML="";
+ app.append(el("h1","",info.recipient+"さんへ\n誕生日カードを送ろう"));
+ if(!info.is_open){app.append(el("p","center note","誕生日まであと"),countdownEl(info.birthday))}
+ else app.append(el("p","center note","今日は"+info.recipient+"さんの誕生日！"));
+ app.append(el("p","center note","いま "+info.card_count+" 枚のカードが集まってるよ"));
+ if(!info.posting_open){
+  app.append(el("div","err","いまは投稿を受け付けていないよ。"));return}
+ let design="cake",stamp="heart";
+ const panel=el("div","panel");
+ panel.append(el("label","","カードのデザイン"));
+ const dgrid=el("div","designs");
+ Object.entries(DESIGNS).forEach(([key,d])=>{
+  const b=el("button","design"+(key===design?" sel":""));b.style.background=d.bg;
+  b.innerHTML=d.svg;b.append(el("div","",d.name));
+  b.onclick=()=>{design=key;dgrid.querySelectorAll(".design").forEach(x=>x.classList.remove("sel"));
+   b.classList.add("sel");updatePreview()};
+  dgrid.appendChild(b)});
+ panel.appendChild(dgrid);
+ panel.append(el("label","","スタンプ"));
+ const srow=el("div","stamps");
+ Object.entries(STAMPS).forEach(([key,svg])=>{
+  const b=el("button","stamp"+(key===stamp?" sel":""));b.innerHTML=svg;
+  b.onclick=()=>{stamp=key;srow.querySelectorAll(".stamp").forEach(x=>x.classList.remove("sel"));
+   b.classList.add("sel");updatePreview()};
+  srow.appendChild(b)});
+ panel.appendChild(srow);
+ const sender=el("input");sender.type="text";sender.maxLength=12;sender.placeholder="例：たろう";
+ const msg=el("textarea");msg.maxLength=200;msg.placeholder="おめでとうの気持ちを書いてね";
+ const mcount=el("div","count","0 / 200");
+ panel.append(el("label","","あなたの名前（12文字まで）"),sender,
+  el("label","","メッセージ（200文字まで）"),msg,mcount);
+ app.appendChild(panel);
+ app.append(el("h2","","できあがりイメージ"));
+ const preview=el("div");app.appendChild(preview);
+ function updatePreview(){
+  preview.innerHTML="";
+  preview.appendChild(cardEl({design,stamp,sender:sender.value.trim()||"あなたの名前",
+   message:msg.value.trim()||"ここにメッセージが入るよ"},true));
+  mcount.textContent=msg.value.length+" / 200";
+ }
+ sender.oninput=updatePreview;msg.oninput=updatePreview;updatePreview();
+ const btn=el("button","btn","このカードを送る");
+ btn.onclick=async()=>{
+  if(!sender.value.trim())return showError("名前を入れてね");
+  if(!msg.value.trim())return showError("メッセージを書いてね");
+  btn.disabled=true;btn.textContent="送ってるよ…";
+  try{
+   await rpc("bc_post_card",{p_board:id,p_token:token,p_sender:sender.value.trim(),
+    p_message:msg.value.trim(),p_design:design,p_stamp:stamp});
+   clearBottom();app.innerHTML="";window.scrollTo(0,0);confettiBurst(60);
+   app.append(el("h1","","カードを送ったよ！"),
+    el("p","center note",info.recipient+"さんの誕生日に届くよ。ありがとう！"));
+   preview.innerHTML="";preview.appendChild(cardEl({design,stamp,
+    sender:sender.value.trim(),message:msg.value.trim()},true));app.appendChild(preview);
+   const more=el("button","btn yellow mt","もう1枚書く");more.onclick=()=>viewPost(id,token);
+   app.appendChild(more);
+  }catch(e){btn.disabled=false;btn.textContent="このカードを送る";
+   showError(e.message.includes("posting_closed")?"投稿が締め切られたみたい…":"送れなかった… "+e.message)}
+ };
+ setBottom(btn);
+}
+/* ---------- view (recipient) ---------- */
+let audioCtx=null,musicTimer=null;
+function toggleMusic(btn){
+ if(musicTimer){clearInterval(musicTimer);musicTimer=null;btn.textContent="♪ オルゴールを流す";return}
+ audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+ if(audioCtx.state==="suspended")audioCtx.resume();
+ // Happy Birthday (public-domain melody), music-box style
+ const N={G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99};
+ const song=[["G4",.75],["G4",.25],["A4",1],["G4",1],["C5",1],["B4",2],
+  ["G4",.75],["G4",.25],["A4",1],["G4",1],["D5",1],["C5",2],
+  ["G4",.75],["G4",.25],["G5",1],["E5",1],["C5",1],["B4",1],["A4",2],
+  ["F5",.75],["F5",.25],["E5",1],["C5",1],["D5",1],["C5",2]];
+ let i=0;const beat=430;
+ function note(){
+  const[name,len]=song[i%song.length];i++;
+  const t=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type="sine";o.frequency.value=N[name];
+  g.gain.setValueAtTime(.22,t);g.gain.exponentialRampToValueAtTime(.0001,t+len*beat/1000*1.8);
+  o.connect(g).connect(audioCtx.destination);o.start(t);o.stop(t+len*beat/1000*2);
+  musicTimer=setTimeout(note,len*beat);
+ }
+ note();btn.textContent="■ オルゴールを止める";
+}
+async function viewBoard(id,token){
+ clearBottom();
+ let data;
+ try{data=await rpc("bc_view",{p_board:id,p_token:token})}
+ catch(e){app.innerHTML="";app.append(el("h1","","リンクが見つからないよ"),
+  el("p","center note","リンクが間違っているか、ボードが削除されたみたい。"));return}
+ app.innerHTML="";
+ if(!data.is_open){
+  app.append(el("h1","",data.recipient+"さんへ\n誕生日カードが届いてるよ"),
+   el("p","center note","中身は誕生日の日（"+fmtDate(data.birthday)+"）に開くよ。お楽しみに！"),
+   el("p","center note","誕生日まであと"),countdownEl(data.birthday));
+  const envs=el("div","envelopes");
+  const n=Math.min(data.card_count,30);
+  for(let i=0;i<n;i++)envs.appendChild(el("div","env"));
+  if(data.card_count===0)envs.append(el("p","note","まだカードは届いていないよ"));
+  app.append(envs,el("p","center",data.card_count+" 枚のカードが待ってるよ"));
+  return;
+ }
+ app.append(el("h1","","誕生日おめでとう、"+data.recipient+"さん！"));
+ const openBtn=el("button","bigopen","タップしてカードを開く\n（"+data.card_count+"枚）");
+ app.append(openBtn);
+ openBtn.onclick=()=>{
+  confettiBurst(90);openBtn.remove();
+  const music=el("button","btn small sky","♪ オルゴールを流す");
+  music.onclick=()=>toggleMusic(music);app.appendChild(music);
+  if(data.cards.length===0){app.append(el("p","center note mt","まだカードが届いていないよ"));return}
+  const grid=el("div","grid");
+  data.cards.forEach(card=>{
+   const c=cardEl(card,false);
+   c.onclick=()=>openCard(id,token,card);
+   grid.appendChild(c)});
+  app.appendChild(grid);
+ };
+}
+function openCard(id,token,card){
+ const ov=el("div","overlay");
+ const sheet=el("div","sheet pop");
+ sheet.appendChild(cardEl(card,true));
+ const thankedKey="bc-thanked-"+card.id;
+ const already=localStorage.getItem(thankedKey);
+ const tb=el("button","btn yellow thanks",
+  already?"ありがとうを送ったよ ♥ "+card.thanks:"ありがとう ♥ "+(card.thanks||0));
+ tb.disabled=!!already;
+ tb.onclick=async()=>{
+  tb.disabled=true;
+  try{const r=await rpc("bc_thank",{p_board:id,p_token:token,p_card:card.id});
+   card.thanks=r.thanks;localStorage.setItem(thankedKey,"1");
+   tb.textContent="ありがとうを送ったよ ♥ "+r.thanks;
+  }catch(e){tb.disabled=false;showError("送れなかった… "+e.message)}
+ };
+ const close=el("button","btn white mt","閉じる");close.onclick=()=>ov.remove();
+ sheet.append(tb,close);ov.appendChild(sheet);
+ ov.onclick=e=>{if(e.target===ov)ov.remove()};
+ document.body.appendChild(ov);
+}
+/* ---------- owner ---------- */
+async function viewOwner(id,token){
+ clearBottom();
+ let data;
+ try{data=await rpc("bc_owner",{p_board:id,p_token:token})}
+ catch(e){app.innerHTML="";app.append(el("h1","","管理リンクが見つからないよ"),
+  el("p","center note","リンクが間違っているか、ボードが削除されたみたい。"));return}
+ app.innerHTML="";
+ app.append(el("h1","",data.recipient+"さんのボード管理"),
+  el("p","center note","誕生日："+fmtDate(data.birthday)+" ／ カード "+data.card_count+" 枚"+
+   (data.is_open?" ／ 公開中":" ／ まだ非公開")));
+ const post=await sha256hex(token+":post:v1"),view=await sha256hex(token+":view:v1");
+ app.append(
+  linkBox("① みんなに送る投稿リンク","友達に送って、カードを書いてもらおう",linkFor(id,"post",post),
+    data.recipient+"さんの誕生日カードを書いてね！"),
+  linkBox("② 本人に送る受取リンク","誕生日の日に本人へ送ろう",linkFor(id,"view",view),
+    "誕生日おめでとう！カードを開いてね"),
+  linkBox("③ 作った人用 管理リンク","自分だけのリンク。大事に保管してね",linkFor(id,"owner",token),
+    "たんじょうびボード管理リンク"));
+ const panel=el("div","panel");panel.append(el("h2","","設定"));
+ function toggleRow(label,on,onClick){
+  const row=el("div","toggle-row");row.append(el("div","",label));
+  const b=el("button","pill"+(on?" on":""),on?"ON":"OFF");
+  b.onclick=async()=>{b.disabled=true;try{await onClick(!on);viewOwner(id,token)}
+   catch(e){b.disabled=false;showError("変更できなかった… "+e.message)}};
+  row.appendChild(b);return row;
+ }
+ panel.append(
+  toggleRow("カードの投稿を受け付ける",data.posting_open,
+   v=>rpc("bc_owner_set",{p_board:id,p_token:token,p_force_open:null,p_posting_open:v})),
+  toggleRow("誕生日前でも今すぐ公開する",data.force_open,
+   v=>rpc("bc_owner_set",{p_board:id,p_token:token,p_force_open:v,p_posting_open:null})));
+ app.appendChild(panel);
+ app.append(el("h2","","届いたカード（"+data.card_count+"枚）"));
+ if(data.cards.length===0)app.append(el("p","note","まだカードはないよ。投稿リンクをみんなに送ろう。"));
+ data.cards.forEach(card=>{
+  const row=el("div","owner-card");
+  const grow=el("div","grow");
+  grow.append(el("div","msg",card.message),
+   el("div","note","— "+card.sender+"（ありがとう ♥ "+card.thanks+"）"));
+  const del=el("button","del","削除");
+  del.onclick=async()=>{
+   if(!confirm(card.sender+"さんのカードを削除する？"))return;
+   try{await rpc("bc_owner_delete_card",{p_board:id,p_token:token,p_card:card.id});viewOwner(id,token)}
+   catch(e){showError("削除できなかった… "+e.message)}};
+  row.append(grow,del);app.appendChild(row);
+ });
+ const danger=el("div","panel");
+ danger.append(el("h2","","ボードを削除"),
+  el("p","note","カードも全部消えて、リンクも使えなくなるよ。元に戻せないよ。"));
+ const db=el("button","btn danger","このボードを削除する");
+ db.onclick=async()=>{
+  if(!confirm("本当にボードを全部削除する？"))return;
+  if(!confirm("カードも全部消えるよ。いい？"))return;
+  try{await rpc("bc_owner_delete_board",{p_board:id,p_token:token});
+   app.innerHTML="";app.append(el("h1","","ボードを削除したよ"));
+  }catch(e){showError("削除できなかった… "+e.message)}};
+ danger.appendChild(db);app.appendChild(danger);
+}
+/* ---------- route ---------- */
+const mode=q.get("mode"),bid=q.get("b"),tok=q.get("t");
+if(mode==="post"&&bid&&tok)viewPost(bid,tok);
+else if(mode==="view"&&bid&&tok)viewBoard(bid,tok);
+else if(mode==="owner"&&bid&&tok)viewOwner(bid,tok);
+else viewCreate();
+</script></body></html>
