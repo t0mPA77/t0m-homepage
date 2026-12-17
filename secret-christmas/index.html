@@ -94,6 +94,12 @@
             width: 110px; height: 26px; background: rgba(232,179,61,.75); border-left: 2px dashed rgba(59,42,32,.35);
             border-right: 2px dashed rgba(59,42,32,.35); }
   .letter h2 { font-size: 19px; margin-bottom: 12px; color: #b33a2b; }
+  .letterPhoto { background: #ffffff; border: 3px solid #3b2a20; border-radius: 6px;
+            padding: 8px 8px 4px; margin: 4px 2px 20px; transform: rotate(-1.6deg);
+            box-shadow: 5px 5px 0 rgba(0,0,0,.3); }
+  .letterPhoto img { display: block; width: 100%; height: auto; border: 2px solid #3b2a20; }
+  .letterPhoto figcaption { font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+            font-size: 12.5px; font-weight: 700; text-align: center; padding: 8px 2px 6px; color: #3b2a20; }
   .letter .sign { text-align: right; margin-top: 14px; }
   /* ===== ケーキ ===== */
   .candles { display: flex; gap: 20px; justify-content: center; margin-bottom: -4px; position: relative; z-index: 2; }
@@ -131,6 +137,12 @@
   .editorBtns { display: flex; gap: 10px; flex-wrap: wrap; }
   .editorBtns .btn { flex: 1; min-width: 150px; padding: 14px 16px; }
   #editorMsg { min-height: 22px; margin-top: 12px; font-size: 13px; font-weight: 700; color: #2d6a4f; }
+  #edPhotoPreview { display: none; width: 100%; max-width: 320px; margin-top: 10px;
+            border: 3px solid #3b2a20; border-radius: 8px; }
+  .smallBtn { font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+            background: #fff8e7; color: #3b2a20; border: 2.5px solid #3b2a20; border-radius: 10px;
+            padding: 9px 14px; margin-top: 10px; box-shadow: 0 3px 0 #3b2a20; }
+  .smallBtn:active { transform: translateY(2px); box-shadow: 0 1px 0 #3b2a20; }
 </style>
 </head>
 <body>
@@ -204,6 +216,10 @@
 <section class="screen" id="screenLetter">
   <div class="letter">
     <h2 id="letterTitle">大好きなあなたへ</h2>
+    <figure class="letterPhoto" id="letterPhotoWrap" style="display:none">
+      <img id="letterPhoto" alt="手紙に添えた写真">
+      <figcaption id="letterPhotoCaption"></figcaption>
+    </figure>
     <div id="letterBody"></div>
     <p class="sign" id="letterSign">— サンタより</p>
   </div>
@@ -244,6 +260,13 @@
     <div class="field"><label for="edBox2">プレゼントBOX 2つ目</label><textarea id="edBox2"></textarea></div>
     <div class="field"><label for="edBox3">プレゼントBOX 3つ目</label><textarea id="edBox3"></textarea></div>
     <div class="field"><label for="edLetter">お手紙</label><textarea id="edLetter" class="letterInput"></textarea></div>
+    <div class="field"><label for="edPhoto">お手紙に添える写真（任意）</label>
+      <input id="edPhoto" type="file" accept="image/*">
+      <img id="edPhotoPreview" alt="選んだ写真のプレビュー">
+      <button class="smallBtn" id="edPhotoRemove" type="button" style="display:none">写真を外す</button>
+      <p class="note" style="margin-top:8px">写真は自動で小さく圧縮されて、リンクを作るときに保存されます。リンクを知っている人だけが見られます。</p>
+    </div>
+    <div class="field"><label for="edPhotoCaption">写真の下の一言（任意）</label><input id="edPhotoCaption" placeholder="例：この日のこと、覚えてる？" autocomplete="off"></div>
     <div class="editorBtns">
       <button class="btn" id="makeLinkBtn" type="button">送る用リンクを作る</button>
       <button class="btn ghost" id="previewBtn" type="button">プレビューを見る</button>
@@ -270,8 +293,26 @@ const CONFIG = {
   ],
   letterTitle: "",
   letterBody: "メリークリスマス。\n今年も本当にお疲れさまでした。\nうまくいった日も、そうじゃない日もあったと思うけど、頑張っている姿をちゃんと見ていました。\nだから今日は、少しでも笑顔になってほしくて、このプレゼントを用意しました。\n返事は気にしなくて大丈夫。開けてくれただけで嬉しいです。\n来年も、あなたに笑える日がたくさんありますように。",
-  letterSign: "— サンタより"
+  letterSign: "— サンタより",
+  photoToken: "",
+  photoCaption: ""
 };
+const SUPABASE_URL = "https://xunkyagzlxnxksviysez.supabase.co";
+const SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh1bmt5YWd6bHhueGtzdml5c2V6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwMDE4MTQsImV4cCI6MjExMDU3NzgxNH0.MUNpUMMIb-fvadXh-ZLCfIZUnxVNLEiDTJqzP1jQjhc";
+async function supabaseRpc(fn, body) {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {
+    method: "POST",
+    headers: {
+      "apikey": SUPABASE_ANON,
+      "Authorization": `Bearer ${SUPABASE_ANON}`,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(body)
+  });
+  if (!res.ok) throw new Error(`rpc ${fn} ${res.status}`);
+  const text = await res.text();
+  return text ? JSON.parse(text) : null;
+}
 
 /* 送る用リンク（#g=...）に入っている文面を読み込む */
 function encodeGift(data) {
@@ -299,6 +340,8 @@ try {
     }
     if (typeof gift.letterBody === "string" && gift.letterBody.trim()) CONFIG.letterBody = gift.letterBody.slice(0, 2000);
     if (typeof gift.letterSign === "string" && gift.letterSign.trim()) CONFIG.letterSign = gift.letterSign.slice(0, 60);
+    if (/^[a-f0-9]{64}$/.test(gift.photoToken || "")) CONFIG.photoToken = gift.photoToken;
+    if (typeof gift.photoCaption === "string") CONFIG.photoCaption = gift.photoCaption.slice(0, 60);
   }
 } catch (e) { /* リンクが壊れていても通常表示にする */ }
 CONFIG.letterTitle = CONFIG.recipientName ? `${CONFIG.recipientName}へ` : "大好きなあなたへ";
@@ -458,6 +501,15 @@ document.getElementById("letterTitle").textContent = CONFIG.letterTitle;
 document.getElementById("letterBody").innerHTML =
   CONFIG.letterBody.split("\n").map(l => `<p>${escapeHtml(l) || "&nbsp;"}</p>`).join("");
 document.getElementById("letterSign").textContent = CONFIG.letterSign;
+if (CONFIG.photoToken) {
+  supabaseRpc("scg_photo_get", { p_token: CONFIG.photoToken }).then(photo => {
+    if (typeof photo === "string" && photo.startsWith("data:image/jpeg;base64,")) {
+      document.getElementById("letterPhoto").src = photo;
+      document.getElementById("letterPhotoCaption").textContent = CONFIG.photoCaption;
+      document.getElementById("letterPhotoWrap").style.display = "block";
+    }
+  }).catch(() => { /* 写真が取れなくても手紙は読める */ });
+}
 document.getElementById("toCake").onclick = () => go("screenCake");
 
 /* ===== ケーキのロウソク ===== */
@@ -554,38 +606,119 @@ if (new URLSearchParams(location.search).get("edit") === "1") {
   ed("edBox2").value = CONFIG.boxMessages[1];
   ed("edBox3").value = CONFIG.boxMessages[2];
   ed("edLetter").value = CONFIG.letterBody;
-  function buildGiftLink() {
+  ed("edPhotoCaption").value = CONFIG.photoCaption;
+
+  /* 写真：選んだら圧縮してプレビュー、リンク作成時に保存する */
+  let photoDataUrl = null;
+  let photoToken = CONFIG.photoToken || "";
+  let photoDirty = false;
+  if (photoToken) {
+    supabaseRpc("scg_photo_get", { p_token: photoToken }).then(photo => {
+      if (typeof photo === "string" && photo.startsWith("data:image/jpeg;base64,") && !photoDataUrl) {
+        ed("edPhotoPreview").src = photo;
+        ed("edPhotoPreview").style.display = "block";
+        ed("edPhotoRemove").style.display = "inline-block";
+      }
+    }).catch(() => {});
+  }
+  async function compressPhoto(file) {
+    const bitmap = await createImageBitmap(file).catch(() => null);
+    let img = bitmap;
+    if (!img) {
+      img = await new Promise((resolve, reject) => {
+        const el = new Image();
+        el.onload = () => resolve(el);
+        el.onerror = reject;
+        el.src = URL.createObjectURL(file);
+      });
+    }
+    let scale = Math.min(1, 900 / Math.max(img.width, img.height));
+    let quality = 0.72;
+    for (let i = 0; i < 8; i++) {
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(img.width * scale));
+      canvas.height = Math.max(1, Math.round(img.height * scale));
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      const dataUrl = canvas.toDataURL("image/jpeg", quality);
+      if (dataUrl.length <= 380000) return dataUrl;
+      if (quality > 0.45) quality -= 0.09; else scale *= 0.85;
+    }
+    throw new Error("photo too large");
+  }
+  ed("edPhoto").addEventListener("change", async () => {
+    const file = ed("edPhoto").files[0];
+    if (!file) return;
+    try {
+      photoDataUrl = await compressPhoto(file);
+      photoDirty = true;
+      ed("edPhotoPreview").src = photoDataUrl;
+      ed("edPhotoPreview").style.display = "block";
+      ed("edPhotoRemove").style.display = "inline-block";
+      ed("editorMsg").style.color = "#2d6a4f";
+      ed("editorMsg").textContent = "写真を選んだよ。リンクを作るときに保存されます。";
+    } catch (e) {
+      ed("editorMsg").style.color = "#c0392b";
+      ed("editorMsg").textContent = "この写真は読み込めなかった。別の写真で試してね。";
+    }
+  });
+  ed("edPhotoRemove").onclick = () => {
+    if (photoToken) supabaseRpc("scg_photo_delete", { p_token: photoToken }).catch(() => {});
+    photoDataUrl = null; photoToken = ""; photoDirty = false;
+    ed("edPhoto").value = "";
+    ed("edPhotoPreview").style.display = "none";
+    ed("edPhotoRemove").style.display = "none";
+    ed("editorMsg").style.color = "#2d6a4f";
+    ed("editorMsg").textContent = "写真を外したよ。";
+  };
+
+  async function buildGiftLink() {
     const passcode = ed("edPass").value.trim();
     if (!/^\d{4}$/.test(passcode)) {
       ed("editorMsg").style.color = "#c0392b";
       ed("editorMsg").textContent = "パスコードは数字4桁にしてね。";
       return "";
     }
+    if (photoDataUrl && photoDirty) {
+      ed("editorMsg").style.color = "#2d6a4f";
+      ed("editorMsg").textContent = "写真を保存しています…";
+      try {
+        photoToken = await supabaseRpc("scg_photo_create", { p_photo: photoDataUrl });
+        photoDirty = false;
+      } catch (e) {
+        ed("editorMsg").style.color = "#c0392b";
+        ed("editorMsg").textContent = "写真の保存に失敗した。通信を確認してもう一度押してね。";
+        return "";
+      }
+    }
     const data = {
       recipientName: ed("edName").value.trim(),
       letterSign: ed("edSign").value.trim() || "— サンタより",
       passcode,
       boxMessages: [ed("edBox1").value.trim(), ed("edBox2").value.trim(), ed("edBox3").value.trim()],
-      letterBody: ed("edLetter").value.trim()
+      letterBody: ed("edLetter").value.trim(),
+      photoToken: photoToken || "",
+      photoCaption: ed("edPhotoCaption").value.trim()
     };
     const url = new URL(location.href);
     url.search = "";
     url.hash = "g=" + encodeGift(data);
     return url.toString();
   }
-  ed("makeLinkBtn").onclick = () => {
-    const link = buildGiftLink();
-    if (!link) return;
+  async function makeLink() {
+    const link = await buildGiftLink();
+    if (!link) return "";
     ed("shareLink").value = link;
     ed("editorMsg").style.color = "#2d6a4f";
     ed("editorMsg").textContent = "できたよ。このリンクを相手に送ってね。";
-  };
-  ed("previewBtn").onclick = () => {
-    const link = buildGiftLink();
+    return link;
+  }
+  ed("makeLinkBtn").onclick = makeLink;
+  ed("previewBtn").onclick = async () => {
+    const link = await makeLink();
     if (link) window.open(link, "_blank");
   };
   ed("copyLinkBtn").onclick = async () => {
-    if (!ed("shareLink").value) ed("makeLinkBtn").click();
+    if (!ed("shareLink").value) await makeLink();
     if (!ed("shareLink").value) return;
     try {
       await navigator.clipboard.writeText(ed("shareLink").value);
