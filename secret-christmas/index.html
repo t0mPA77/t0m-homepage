@@ -73,7 +73,10 @@
   .btnRow { display: flex; gap: 14px; margin-top: 26px; position: relative; min-height: 64px;
             align-items: center; justify-content: center; width: 100%; max-width: 420px; }
   .btnRow .btn { margin-top: 0; }
-  #noBtn { transition: left .18s ease, top .18s ease; }
+  #noBtn { transition: left .16s ease, top .16s ease, transform .16s ease; z-index: 30; }
+  #noBtn.runaway { transition: transform .85s ease-in, opacity .85s ease-in;
+                   transform: translate(130vw, -45vh) rotate(24deg); opacity: 0; pointer-events: none; }
+  #yesBtn { transition: transform .25s ease; }
   /* ===== ギフトボックス ===== */
   .boxes { display: flex; gap: 14px; margin-top: 26px; flex-wrap: wrap; justify-content: center; }
   .gift { width: 100px; cursor: pointer; background: none; border: none; padding: 2px;
@@ -451,21 +454,34 @@ document.getElementById("askNext").onclick = () => {
   ynRow.style.display = "flex";
 };
 let dodgeCount = 0;
+let noGone = false;
 function dodge() {
-  if (dodgeCount >= 6) return;
+  if (noGone) return;
   dodgeCount++;
-  const row = ynRow.getBoundingClientRect();
-  noBtn.style.position = "absolute";
-  noBtn.style.left = Math.random() * Math.max(40, row.width - 110) + "px";
-  noBtn.style.top = (Math.random() * 90 - 30) + "px";
-  if (dodgeCount >= 6) {
-    noBtn.textContent = "やっぱり見る";
-    noBtn.style.position = "static";
+  if (dodgeCount >= 30) {
+    noGone = true;
+    noBtn.textContent = "さようなら〜";
+    requestAnimationFrame(() => noBtn.classList.add("runaway"));
+    setTimeout(() => { noBtn.style.display = "none"; }, 900);
+    return;
   }
+  if (dodgeCount === 10) noBtn.textContent = "NO…";
+  if (dodgeCount === 20) noBtn.textContent = "やめて…";
+  if (dodgeCount === 27) noBtn.textContent = "もう無理！";
+  const yesBtn = document.getElementById("yesBtn");
+  yesBtn.style.transform = `scale(${1 + Math.min(0.45, dodgeCount * 0.015)})`;
+  const rect = noBtn.getBoundingClientRect();
+  const margin = 12;
+  const maxX = Math.max(margin, innerWidth - rect.width - margin);
+  const maxY = Math.max(70, innerHeight - rect.height - 90);
+  noBtn.style.position = "fixed";
+  noBtn.style.left = (margin + Math.random() * (maxX - margin)) + "px";
+  noBtn.style.top = (70 + Math.random() * (maxY - 70)) + "px";
+  noBtn.style.transform = `rotate(${Math.random() * 16 - 8}deg)`;
 }
 noBtn.addEventListener("pointerenter", dodge);
-noBtn.addEventListener("touchstart", e => { if (dodgeCount < 6) { e.preventDefault(); dodge(); } }, { passive: false });
-noBtn.onclick = () => { if (dodgeCount >= 6) go("screenBoxes"); else dodge(); };
+noBtn.addEventListener("touchstart", e => { e.preventDefault(); dodge(); }, { passive: false });
+noBtn.onclick = dodge;
 document.getElementById("yesBtn").onclick = () => go("screenBoxes");
 
 /* ===== ギフトボックス ===== */
