@@ -5,93 +5,97 @@
 <meta name="description" content="みんなの誕生日カードを集めて、当日にまとめて届けるボードです。">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--ink:#3a2a20;--paper:#fffaf0;--pink:#ff8fab;--pinkd:#e75480;--yellow:#ffd166;--mint:#8fd6b4;--sky:#8ecae6;--coral:#ff9e7d;--lav:#cdb4f0}
-body{margin:0;color:var(--ink);font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;
-background:#fff3d9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Ccircle cx='8' cy='10' r='3' fill='%23ffd9a0'/%3E%3Ccircle cx='38' cy='34' r='3' fill='%23ffc4d1'/%3E%3Crect x='24' y='6' width='7' height='3' rx='1.5' fill='%23a8dcc0' transform='rotate(24 27 7)'/%3E%3C/svg%3E")}
-.wrap{max-width:560px;margin:0 auto;padding:0 16px 120px}
-header{text-align:center;padding:26px 8px 6px}
-.logo{display:inline-block;background:var(--pink);border:3px solid var(--ink);border-radius:18px;
-padding:8px 20px;font-size:26px;font-weight:900;letter-spacing:.04em;box-shadow:0 4px 0 var(--ink);transform:rotate(-1.5deg)}
-.sub{margin:14px 0 0;font-weight:700;line-height:1.6}
-h1{font-size:24px;line-height:1.45;margin:18px 0 8px;text-align:center}
-h2{font-size:19px;margin:24px 0 10px}
-p{line-height:1.7}
-.panel{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:18px;margin:16px 0;box-shadow:0 4px 0 rgba(58,42,32,.25)}
-label{display:block;font-weight:900;margin:16px 0 6px}
-label:first-child{margin-top:0}
-input[type=text],input[type=date],textarea{width:100%;font:inherit;font-size:17px;padding:13px 14px;
-border:3px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink)}
-textarea{min-height:110px;resize:vertical;line-height:1.6}
-.count{text-align:right;font-size:13px;font-weight:700;color:#8a6f5c;margin-top:4px}
-.btn{display:block;width:100%;min-height:56px;border:3px solid var(--ink);border-radius:16px;
-background:var(--pink);color:var(--ink);font:inherit;font-size:18px;font-weight:900;cursor:pointer;
-box-shadow:0 5px 0 var(--ink);padding:12px 16px;text-align:center;text-decoration:none}
-.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
-.btn:disabled{opacity:.45}
-.btn.yellow{background:var(--yellow)}.btn.mint{background:var(--mint)}.btn.sky{background:var(--sky)}
-.btn.white{background:#fff}.btn.small{min-height:48px;font-size:15px;padding:9px 12px}
-.btn.danger{background:#ffb3ab}
-.bottombar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));
-background:#fff3d9;border-top:3px solid var(--ink);z-index:20}
+:root{--ink:#111;--gray:#8a8a8a;--line:#e9e9e9;--fill:#f5f5f5;--green:#06c755;--red:#e5484d}
+body{margin:0;background:#fff;color:var(--ink);font-size:15px;
+font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif}
+.appbar{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line)}
+.apptitle{max-width:560px;margin:0 auto;padding:14px 16px;font-size:17px;font-weight:700}
+.wrap{max-width:560px;margin:0 auto;padding:8px 16px 116px}
+.sub{margin:16px 0 4px;color:#555;line-height:1.6}
+h1{font-size:21px;font-weight:700;line-height:1.45;margin:22px 0 10px;white-space:pre-line}
+h2{font-size:15px;font-weight:700;margin:28px 0 8px}
+p{line-height:1.65}
+.panel{margin:8px 0}
+label{display:block;font-size:13px;font-weight:600;color:var(--gray);margin:20px 0 7px}
+input[type=text],input[type=date],textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;
+border:1px solid transparent;border-radius:10px;background:var(--fill);color:var(--ink);outline:none;appearance:none}
+input[type=text]:focus,input[type=date]:focus,textarea:focus{border-color:var(--green);background:#fff;box-shadow:0 0 0 2px rgba(6,199,85,.22)}
+textarea{min-height:104px;resize:vertical;line-height:1.6}
+.count{text-align:right;font-size:12px;color:var(--gray);margin-top:4px}
+.btn{display:block;width:100%;min-height:52px;border:none;border-radius:10px;
+background:var(--green);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer;
+padding:13px 16px;text-align:center;text-decoration:none}
+.btn:active{opacity:.82}
+.btn:disabled{opacity:.4}
+.btn.yellow,.btn.mint,.btn.sky,.btn.white{background:#f0f0f0;color:var(--ink)}
+.btn.small{min-height:44px;font-size:14px;padding:11px 12px}
+.btn.danger{background:#fdecec;color:var(--red)}
+.bottombar{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+background:#fff;border-top:1px solid var(--line);z-index:20}
 .bottombar .inner{max-width:528px;margin:0 auto}
-.note{font-size:14px;font-weight:700;color:#7a5c48;line-height:1.7}
-.err{background:#ffe1de;border:3px solid #c0392b;color:#8e2418;border-radius:14px;padding:12px 14px;font-weight:800;margin:14px 0;line-height:1.6}
-.steps{display:grid;gap:10px;margin:16px 0}
-.step{display:flex;gap:12px;align-items:flex-start;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:13px 14px;font-weight:800;line-height:1.55}
-.step b{flex:0 0 32px;height:32px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);display:grid;place-items:center}
-.linkbox{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:14px;margin:14px 0}
-.linkbox h3{margin:0 0 4px;font-size:17px}
-.linkurl{word-break:break-all;font-size:13px;background:#fff6e5;border:2px dashed #c9a87c;border-radius:10px;padding:9px;margin:10px 0;line-height:1.5}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.countdown{display:flex;justify-content:center;gap:8px;margin:16px 0}
-.cd{background:#fff;border:3px solid var(--ink);border-radius:14px;min-width:68px;padding:8px 4px;text-align:center;box-shadow:0 3px 0 var(--ink)}
-.cd b{display:block;font-size:26px}.cd span{font-size:12px;font-weight:900}
-.designs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.design{border:3px solid var(--ink);border-radius:16px;padding:10px 4px 7px;cursor:pointer;font:inherit;font-weight:900;font-size:13px;color:var(--ink)}
-.design svg{width:52px;height:52px;display:block;margin:0 auto 4px}
-.design.sel{outline:4px solid var(--ink);outline-offset:-8px;transform:rotate(-1deg)}
+.note{font-size:13px;color:var(--gray);line-height:1.65}
+.err{background:#fdecec;color:#b3261e;border-radius:10px;padding:12px 14px;font-weight:600;margin:14px 0;line-height:1.6}
+.steps{margin:12px 0 4px}
+.step{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line);line-height:1.5}
+.step:first-child{border-top:1px solid var(--line)}
+.step b{flex:0 0 24px;height:24px;border-radius:50%;background:var(--green);color:#fff;
+font-size:13px;display:grid;place-items:center;margin-top:1px}
+.linkbox{padding:16px 0;border-bottom:1px solid var(--line)}
+.linkbox h3{margin:0 0 3px;font-size:15px;font-weight:700}
+.linkurl{word-break:break-all;font-size:12px;color:#666;background:#f7f7f7;border-radius:8px;padding:9px 10px;margin:10px 0;line-height:1.5}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.countdown{display:flex;justify-content:center;gap:22px;margin:14px 0 20px}
+.cd{text-align:center;min-width:52px}
+.cd b{display:block;font-size:30px;font-weight:700;line-height:1.15}
+.cd span{font-size:12px;color:var(--gray)}
+.designs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.design{position:relative;border:1px solid var(--line);border-radius:12px;padding:12px 4px 9px;cursor:pointer;
+font:inherit;font-weight:600;font-size:13px;color:var(--ink)}
+.design svg{width:52px;height:52px;display:block;margin:0 auto 5px}
+.design.sel{border:2px solid var(--green);padding:11px 3px 8px}
+.design.sel:after{content:"¹3";position:absolute;top:5px;right:5px;width:18px;height:18px;border-radius:50%;
+background:var(--green);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
 .stamps{display:flex;gap:8px;flex-wrap:wrap}
-.stamp{width:52px;height:52px;border:3px solid var(--ink);border-radius:50%;background:#fff;cursor:pointer;padding:7px}
+.stamp{width:52px;height:52px;border:1px solid var(--line);border-radius:50%;background:var(--fill);cursor:pointer;padding:9px}
 .stamp svg{width:100%;height:100%}
-.stamp.sel{background:var(--yellow)}
-.card{border:3px solid var(--ink);border-radius:18px;padding:16px;box-shadow:0 4px 0 rgba(58,42,32,.3);position:relative;overflow:hidden}
+.stamp.sel{background:#e2f7ea;border-color:var(--green)}
+.card{border-radius:16px;padding:18px;position:relative;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.07)}
 .card .art{text-align:center}.card .art svg{width:96px;height:96px}
-.card .msg{white-space:pre-wrap;word-break:break-word;line-height:1.75;font-size:16px;font-weight:700;margin:10px 0}
-.card .from{text-align:right;font-weight:900}
-.card .stampmark{position:absolute;top:10px;right:10px;width:38px;height:38px;background:#fff;border:3px solid var(--ink);border-radius:50%;padding:5px}
+.card .msg{white-space:pre-wrap;word-break:break-word;line-height:1.75;font-size:16px;margin:12px 0}
+.card .from{text-align:right;font-weight:600}
+.card .stampmark{position:absolute;top:12px;right:12px;width:38px;height:38px;background:#fff;border-radius:50%;padding:6px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
 .card .stampmark svg{width:100%;height:100%}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
-.grid .card{cursor:pointer;padding:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.grid .card{cursor:pointer;padding:14px}
 .grid .card .art svg{width:64px;height:64px}
 .grid .card .msg{font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.grid .card:active{transform:scale(.97)}
+.grid .card:active{opacity:.75}
 .envelopes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0}
-.env{width:58px;height:42px;background:#fff;border:3px solid var(--ink);border-radius:8px;position:relative}
-.env:before{content:"";position:absolute;left:4px;right:4px;top:3px;height:20px;border-bottom:3px solid var(--ink);
-border-radius:0 0 50% 50%;background:var(--pink)}
-.bigopen{width:100%;border:3px solid var(--ink);border-radius:22px;background:var(--pink);padding:30px 16px;
-font:inherit;font-size:22px;font-weight:900;color:var(--ink);cursor:pointer;box-shadow:0 6px 0 var(--ink)}
-.bigopen:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
-.overlay{position:fixed;inset:0;background:rgba(58,42,32,.55);z-index:40;display:grid;place-items:center;padding:18px}
-.overlay .sheet{width:100%;max-width:460px;max-height:88vh;overflow:auto}
-@keyframes pop{0%{transform:scale(.6) rotate(-3deg);opacity:0}70%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}
-.pop{animation:pop .38s ease-out}
-.thanks{margin-top:12px}
-.owner-card{display:flex;gap:10px;align-items:flex-start;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:12px;margin:10px 0}
-.owner-card .grow{flex:1;min-width:0}.owner-card .msg{white-space:pre-wrap;word-break:break-word;line-height:1.6;font-weight:700}
-.del{flex:0 0 auto;border:3px solid var(--ink);border-radius:12px;background:#ffb3ab;font:inherit;font-weight:900;padding:9px 11px;cursor:pointer}
-.toggle-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:2px dashed #d8bd97;font-weight:900;line-height:1.5}
-.toggle-row:last-child{border-bottom:none}
-.pill{flex:0 0 auto;border:3px solid var(--ink);border-radius:999px;background:#fff;font:inherit;font-weight:900;padding:9px 14px;cursor:pointer;min-height:48px}
-.pill.on{background:var(--mint)}
+.env{width:58px;height:42px;background:#f7f7f7;border:1px solid var(--line);border-radius:6px;position:relative;overflow:hidden}
+.env:before{content:"";position:absolute;left:0;right:0;top:0;height:20px;background:#ffe3ec;
+border-bottom:1px solid var(--line);border-radius:0 0 50% 50%}
+.bigopen{width:100%;border:none;border-radius:12px;background:var(--green);padding:24px 16px;
+font:inherit;font-size:19px;font-weight:700;color:#fff;cursor:pointer;white-space:pre-line;line-height:1.5}
+.bigopen:active{opacity:.82}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40;display:grid;place-items:center;padding:18px}
+.overlay .sheet{width:100%;max-width:460px;max-height:88vh;overflow:auto;background:#fff;border-radius:16px;padding:14px}
+@keyframes pop{0%{transform:scale(.94);opacity:0}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .25s ease-out}
+.thanks{margin-top:12px;background:#fff0f3;color:#e0245e}
+.owner-card{display:flex;gap:10px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}
+.owner-card .grow{flex:1;min-width:0}.owner-card .msg{white-space:pre-wrap;word-break:break-word;line-height:1.6}
+.del{flex:0 0 auto;border:none;border-radius:8px;background:#fdecec;color:var(--red);font:inherit;font-weight:600;padding:8px 12px;cursor:pointer}
+.toggle-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);line-height:1.5}
+.pill{flex:0 0 auto;min-width:58px;border:none;border-radius:999px;background:#e8e8e8;color:#666;
+font:inherit;font-size:13px;font-weight:700;padding:8px 14px;cursor:pointer;min-height:36px}
+.pill.on{background:var(--green);color:#fff}
 .confetti{position:fixed;top:-14px;width:10px;height:16px;z-index:60;pointer-events:none;border-radius:2px}
 @keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
 .center{text-align:center}.mt{margin-top:16px}
-@media(max-width:380px){.cd{min-width:58px}.grid{gap:9px}}
+@media(max-width:380px){.countdown{gap:14px}.cd{min-width:46px}.grid{gap:8px}}
 </style></head>
-<body><div class="wrap">
-<header><div class="logo">たんじょうびボード</div></header>
-<main id="app"><p class="center" style="font-weight:900;margin-top:40px">読み込み中…</p></main>
+<body><header class="appbar"><div class="apptitle">たんじょうびボード</div></header><div class="wrap">
+<main id="app"><p class="center note" style="margin-top:48px">読み込み中…</p></main>
 </div><div id="bottom"></div>
 <script>
 "use strict";
@@ -100,20 +104,20 @@ const SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZ
 const app=document.getElementById("app"),bottom=document.getElementById("bottom");
 const q=new URLSearchParams(location.search);
 const DESIGNS={
- cake:{name:"ケーキ",bg:"#ffe0ea",svg:'<svg viewBox="0 0 100 100"><g stroke="#3a2a20" stroke-width="4" stroke-linejoin="round"><rect x="14" y="58" width="72" height="28" rx="6" fill="#fff"/><rect x="14" y="58" width="72" height="12" fill="#ff8fab"/><rect x="26" y="38" width="48" height="22" rx="5" fill="#fff3d9"/><path d="M26 43q6 8 12 0q6 8 12 0q6 8 12 0q6 8 12 0v-5H26z" fill="#e75480"/><rect x="46" y="18" width="8" height="18" fill="#8ecae6"/><ellipse cx="50" cy="13" rx="5" ry="7" fill="#ffd166"/></g></svg>'},
- balloon:{name:"ふうせん",bg:"#dff2fd",svg:'<svg viewBox="0 0 100 100"><g stroke="#3a2a20" stroke-width="4"><ellipse cx="34" cy="34" rx="20" ry="25" fill="#ff8fab"/><ellipse cx="66" cy="28" rx="18" ry="23" fill="#ffd166"/><path d="M34 60q-4 12 3 18M66 52q5 12-2 20" fill="none" stroke-linecap="round"/><circle cx="27" cy="26" r="4" fill="#fff" stroke="none"/><circle cx="59" cy="20" r="4" fill="#fff" stroke="none"/></g></svg>'},
- gift:{name:"プレゼント",bg:"#dcf5e6",svg:'<svg viewBox="0 0 100 100"><g stroke="#3a2a20" stroke-width="4" stroke-linejoin="round"><rect x="18" y="42" width="64" height="44" rx="5" fill="#8fd6b4"/><rect x="12" y="30" width="76" height="16" rx="5" fill="#ff8fab"/><rect x="44" y="30" width="12" height="56" fill="#ffd166"/><circle cx="38" cy="20" r="10" fill="none"/><circle cx="62" cy="20" r="10" fill="none"/></g></svg>'},
- flower:{name:"おはな",bg:"#f0e4fd",svg:'<svg viewBox="0 0 100 100"><g stroke="#3a2a20" stroke-width="4"><path d="M50 52v34M50 70q-16 2-20-12M50 76q16 2 20-12" fill="none" stroke="#2e9e62" stroke-linecap="round"/><g fill="#ff8fab"><circle cx="50" cy="24" r="13"/><circle cx="30" cy="38" r="13"/><circle cx="70" cy="38" r="13"/><circle cx="38" cy="54" r="13"/><circle cx="62" cy="54" r="13"/></g><circle cx="50" cy="41" r="11" fill="#ffd166"/></g></svg>'},
- star:{name:"ほし",bg:"#fff3c4",svg:'<svg viewBox="0 0 100 100"><g stroke="#3a2a20" stroke-width="4" stroke-linejoin="round"><path d="M50 8l12 27 29 3-22 19 7 29-26-16-26 16 7-29L9 38l29-3z" fill="#ffd166"/><circle cx="41" cy="47" r="3.5" fill="#3a2a20" stroke="none"/><circle cx="59" cy="47" r="3.5" fill="#3a2a20" stroke="none"/><path d="M42 58q8 7 16 0" fill="none" stroke-linecap="round"/></g></svg>'},
- confetti:{name:"クラッカー",bg:"#ffe4d6",svg:'<svg viewBox="0 0 100 100"><g stroke="#3a2a20" stroke-width="4" stroke-linecap="round"><path d="M30 88L52 46l18 12-14 34z" fill="#ff9e7d" stroke-linejoin="round"/><path d="M52 46l26-26M62 54l28-12M46 40L34 12M58 44L58 12" fill="none"/><circle cx="86" cy="16" r="5" fill="#ff8fab"/><circle cx="28" cy="10" r="5" fill="#8ecae6"/><rect x="82" y="34" width="10" height="6" fill="#8fd6b4" transform="rotate(30 87 37)"/></g></svg>'}
+ cake:{name:"ケーキ",bg:"#ffe0ea",svg:'<svg viewBox="0 0 100 100"><g stroke="rgba(90,70,60,.35)" stroke-width="2" stroke-linejoin="round"><rect x="14" y="58" width="72" height="28" rx="6" fill="#fff"/><rect x="14" y="58" width="72" height="12" fill="#ff8fab"/><rect x="26" y="38" width="48" height="22" rx="5" fill="#fff3d9"/><path d="M26 43q6 8 12 0q6 8 12 0q6 8 12 0q6 8 12 0v-5H26z" fill="#e75480"/><rect x="46" y="18" width="8" height="18" fill="#8ecae6"/><ellipse cx="50" cy="13" rx="5" ry="7" fill="#ffd166"/></g></svg>'},
+ balloon:{name:"ふうせん",bg:"#dff2fd",svg:'<svg viewBox="0 0 100 100"><g stroke="rgba(90,70,60,.35)" stroke-width="2"><ellipse cx="34" cy="34" rx="20" ry="25" fill="#ff8fab"/><ellipse cx="66" cy="28" rx="18" ry="23" fill="#ffd166"/><path d="M34 60q-4 12 3 18M66 52q5 12-2 20" fill="none" stroke="#b5b5b5" stroke-linecap="round"/><circle cx="27" cy="26" r="4" fill="#fff" stroke="none"/><circle cx="59" cy="20" r="4" fill="#fff" stroke="none"/></g></svg>'},
+ gift:{name:"プレゼント",bg:"#dcf5e6",svg:'<svg viewBox="0 0 100 100"><g stroke="rgba(90,70,60,.35)" stroke-width="2" stroke-linejoin="round"><rect x="18" y="42" width="64" height="44" rx="5" fill="#8fd6b4"/><rect x="12" y="30" width="76" height="16" rx="5" fill="#ff8fab"/><rect x="44" y="30" width="12" height="56" fill="#ffd166"/><circle cx="38" cy="20" r="10" fill="none"/><circle cx="62" cy="20" r="10" fill="none"/></g></svg>'},
+ flower:{name:"おはな",bg:"#f0e4fd",svg:'<svg viewBox="0 0 100 100"><g stroke="rgba(90,70,60,.35)" stroke-width="2"><path d="M50 52v34M50 70q-16 2-20-12M50 76q16 2 20-12" fill="none" stroke="#2e9e62" stroke-linecap="round"/><g fill="#ff8fab"><circle cx="50" cy="24" r="13"/><circle cx="30" cy="38" r="13"/><circle cx="70" cy="38" r="13"/><circle cx="38" cy="54" r="13"/><circle cx="62" cy="54" r="13"/></g><circle cx="50" cy="41" r="11" fill="#ffd166"/></g></svg>'},
+ star:{name:"ほし",bg:"#fff3c4",svg:'<svg viewBox="0 0 100 100"><g stroke="rgba(90,70,60,.35)" stroke-width="2" stroke-linejoin="round"><path d="M50 8l12 27 29 3-22 19 7 29-26-16-26 16 7-29L9 38l29-3z" fill="#ffd166"/><circle cx="41" cy="47" r="3.5" fill="#444" stroke="none"/><circle cx="59" cy="47" r="3.5" fill="#444" stroke="none"/><path d="M42 58q8 7 16 0" fill="none" stroke-linecap="round"/></g></svg>'},
+ confetti:{name:"クラッカー",bg:"#ffe4d6",svg:'<svg viewBox="0 0 100 100"><g stroke="rgba(90,70,60,.35)" stroke-width="2" stroke-linecap="round"><path d="M30 88L52 46l18 12-14 34z" fill="#ff9e7d" stroke-linejoin="round"/><path d="M52 46l26-26M62 54l28-12M46 40L34 12M58 44L58 12" fill="none"/><circle cx="86" cy="16" r="5" fill="#ff8fab"/><circle cx="28" cy="10" r="5" fill="#8ecae6"/><rect x="82" y="34" width="10" height="6" fill="#8fd6b4" transform="rotate(30 87 37)"/></g></svg>'}
 };
 const STAMPS={
- heart:'<svg viewBox="0 0 100 100"><path d="M50 84C20 62 12 44 12 31 12 18 22 10 33 10c8 0 14 4 17 10 3-6 9-10 17-10 11 0 21 8 21 21 0 13-8 31-38 53z" fill="#e75480" stroke="#3a2a20" stroke-width="6" stroke-linejoin="round"/></svg>',
- sparkle:'<svg viewBox="0 0 100 100"><path d="M50 6l9 35 35 9-35 9-9 35-9-35-35-9 35-9z" fill="#ffd166" stroke="#3a2a20" stroke-width="6" stroke-linejoin="round"/></svg>',
- flower:'<svg viewBox="0 0 100 100"><g fill="#ff8fab" stroke="#3a2a20" stroke-width="5"><circle cx="50" cy="24" r="16"/><circle cx="26" cy="46" r="16"/><circle cx="74" cy="46" r="16"/><circle cx="36" cy="72" r="16"/><circle cx="64" cy="72" r="16"/></g><circle cx="50" cy="50" r="13" fill="#ffd166" stroke="#3a2a20" stroke-width="5"/></svg>',
- music:'<svg viewBox="0 0 100 100"><g fill="#8ecae6" stroke="#3a2a20" stroke-width="5"><path d="M38 78V24l44-10v52" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="28" cy="80" rx="13" ry="10"/><ellipse cx="72" cy="68" rx="13" ry="10"/></g></svg>',
- smile:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#ffd166" stroke="#3a2a20" stroke-width="6"/><circle cx="35" cy="42" r="4.5" fill="#3a2a20"/><circle cx="65" cy="42" r="4.5" fill="#3a2a20"/><path d="M32 60q18 16 36 0" fill="none" stroke="#3a2a20" stroke-width="6" stroke-linecap="round"/><circle cx="24" cy="57" r="6" fill="#ff8fab"/><circle cx="76" cy="57" r="6" fill="#ff8fab"/></svg>',
- crown:'<svg viewBox="0 0 100 100"><path d="M12 76l-4-44 24 18L50 16l18 34 24-18-4 44z" fill="#ffd166" stroke="#3a2a20" stroke-width="6" stroke-linejoin="round"/><rect x="14" y="76" width="72" height="12" rx="4" fill="#ff8fab" stroke="#3a2a20" stroke-width="5"/></svg>'
+ heart:'<svg viewBox="0 0 100 100"><path d="M50 84C20 62 12 44 12 31 12 18 22 10 33 10c8 0 14 4 17 10 3-6 9-10 17-10 11 0 21 8 21 21 0 13-8 31-38 53z" fill="#e75480" stroke="rgba(90,70,60,.3)" stroke-width="3" stroke-linejoin="round"/></svg>',
+ sparkle:'<svg viewBox="0 0 100 100"><path d="M50 6l9 35 35 9-35 9-9 35-9-35-35-9 35-9z" fill="#ffd166" stroke="rgba(90,70,60,.3)" stroke-width="3" stroke-linejoin="round"/></svg>',
+ flower:'<svg viewBox="0 0 100 100"><g fill="#ff8fab" stroke="rgba(90,70,60,.3)" stroke-width="3"><circle cx="50" cy="24" r="16"/><circle cx="26" cy="46" r="16"/><circle cx="74" cy="46" r="16"/><circle cx="36" cy="72" r="16"/><circle cx="64" cy="72" r="16"/></g><circle cx="50" cy="50" r="13" fill="#ffd166" stroke="rgba(90,70,60,.3)" stroke-width="3"/></svg>',
+ music:'<svg viewBox="0 0 100 100"><g fill="#8ecae6" stroke="rgba(90,70,60,.3)" stroke-width="3"><path d="M38 78V24l44-10v52" fill="none" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="28" cy="80" rx="13" ry="10"/><ellipse cx="72" cy="68" rx="13" ry="10"/></g></svg>',
+ smile:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#ffd166" stroke="rgba(90,70,60,.3)" stroke-width="3"/><circle cx="35" cy="42" r="4.5" fill="#444"/><circle cx="65" cy="42" r="4.5" fill="#444"/><path d="M32 60q18 16 36 0" fill="none" stroke="#666" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="57" r="6" fill="#ff8fab"/><circle cx="76" cy="57" r="6" fill="#ff8fab"/></svg>',
+ crown:'<svg viewBox="0 0 100 100"><path d="M12 76l-4-44 24 18L50 16l18 34 24-18-4 44z" fill="#ffd166" stroke="rgba(90,70,60,.3)" stroke-width="3" stroke-linejoin="round"/><rect x="14" y="76" width="72" height="12" rx="4" fill="#ff8fab" stroke="rgba(90,70,60,.3)" stroke-width="3"/></svg>'
 };
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function clearBottom(){bottom.innerHTML=""}
