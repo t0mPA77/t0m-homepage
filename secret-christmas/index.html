@@ -267,6 +267,7 @@
       <p class="note" style="margin-top:8px">写真は自動で小さく圧縮されて、リンクを作るときに保存されます。リンクを知っている人だけが見られます。</p>
     </div>
     <div class="field"><label for="edPhotoCaption">写真の下の一言（任意）</label><input id="edPhotoCaption" placeholder="例：この日のこと、覚えてる？" autocomplete="off"></div>
+    <div class="field"><label for="edWish">ロウソクを全部消した後のメッセージ</label><textarea id="edWish"></textarea></div>
     <div class="editorBtns">
       <button class="btn" id="makeLinkBtn" type="button">送る用リンクを作る</button>
       <button class="btn ghost" id="previewBtn" type="button">プレビューを見る</button>
@@ -295,7 +296,8 @@ const CONFIG = {
   letterBody: "メリークリスマス。\n今年も本当にお疲れさまでした。\nうまくいった日も、そうじゃない日もあったと思うけど、頑張っている姿をちゃんと見ていました。\nだから今日は、少しでも笑顔になってほしくて、このプレゼントを用意しました。\n返事は気にしなくて大丈夫。開けてくれただけで嬉しいです。\n来年も、あなたに笑える日がたくさんありますように。",
   letterSign: "— サンタより",
   photoToken: "",
-  photoCaption: ""
+  photoCaption: "",
+  wishMessage: ""
 };
 const SUPABASE_URL = "https://xunkyagzlxnxksviysez.supabase.co";
 const SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh1bmt5YWd6bHhueGtzdml5c2V6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUwMDE4MTQsImV4cCI6MjExMDU3NzgxNH0.MUNpUMMIb-fvadXh-ZLCfIZUnxVNLEiDTJqzP1jQjhc";
@@ -342,6 +344,7 @@ try {
     if (typeof gift.letterSign === "string" && gift.letterSign.trim()) CONFIG.letterSign = gift.letterSign.slice(0, 60);
     if (/^[a-f0-9]{64}$/.test(gift.photoToken || "")) CONFIG.photoToken = gift.photoToken;
     if (typeof gift.photoCaption === "string") CONFIG.photoCaption = gift.photoCaption.slice(0, 60);
+    if (typeof gift.wishMessage === "string") CONFIG.wishMessage = gift.wishMessage.slice(0, 300);
   }
 } catch (e) { /* リンクが壊れていても通常表示にする */ }
 CONFIG.letterTitle = CONFIG.recipientName ? `${CONFIG.recipientName}へ` : "大好きなあなたへ";
@@ -525,9 +528,9 @@ for (let i = 0; i < 5; i++) {
     if (c.classList.contains("out")) return;
     c.classList.add("out"); litCount--;
     if (litCount === 0) {
-      wishMsg.textContent = CONFIG.recipientName
+      wishMsg.innerHTML = escapeHtml(CONFIG.wishMessage || (CONFIG.recipientName
         ? `全部消えた！${CONFIG.recipientName}の願い、きっと叶いますように。メリークリスマス！`
-        : "全部消えた！あなたの願い、きっと叶いますように。メリークリスマス！";
+        : "全部消えた！あなたの願い、きっと叶いますように。メリークリスマス！")).replace(/\n/g, "<br>");
       confetti(90);
       document.getElementById("restartBtn").style.display = "block";
     } else {
@@ -607,6 +610,8 @@ if (new URLSearchParams(location.search).get("edit") === "1") {
   ed("edBox3").value = CONFIG.boxMessages[2];
   ed("edLetter").value = CONFIG.letterBody;
   ed("edPhotoCaption").value = CONFIG.photoCaption;
+  ed("edWish").value = CONFIG.wishMessage ||
+    "全部消えた！あなたの願い、きっと叶いますように。メリークリスマス！";
 
   /* 写真：選んだら圧縮してプレビュー、リンク作成時に保存する */
   let photoDataUrl = null;
@@ -697,7 +702,8 @@ if (new URLSearchParams(location.search).get("edit") === "1") {
       boxMessages: [ed("edBox1").value.trim(), ed("edBox2").value.trim(), ed("edBox3").value.trim()],
       letterBody: ed("edLetter").value.trim(),
       photoToken: photoToken || "",
-      photoCaption: ed("edPhotoCaption").value.trim()
+      photoCaption: ed("edPhotoCaption").value.trim(),
+      wishMessage: ed("edWish").value.trim()
     };
     const url = new URL(location.href);
     url.search = "";
