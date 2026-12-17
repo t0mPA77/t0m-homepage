@@ -83,14 +83,6 @@
   #boxMsg { margin-top: 22px; font-size: 16px; font-weight: 700; min-height: 56px; max-width: 420px; line-height: 1.7;
             background: #fff8e7; color: #3b2a20; border: 3px solid #3b2a20; border-radius: 14px;
             padding: 14px 16px; box-shadow: 5px 5px 0 rgba(0,0,0,.35); }
-  /* ===== ギャラリー（写真風） ===== */
-  .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; max-width: 440px; width: 100%; margin-top: 22px; }
-  .photo { background: #ffffff; border: 3px solid #3b2a20; border-radius: 6px; padding: 8px 8px 4px;
-           box-shadow: 5px 5px 0 rgba(0,0,0,.35); }
-  .photo:nth-child(odd) { transform: rotate(-1.4deg); }
-  .photo:nth-child(even) { transform: rotate(1.2deg); }
-  .photo svg { display: block; width: 100%; height: auto; border: 2px solid #3b2a20; }
-  .photo p { font-size: 12.5px; font-weight: 700; padding: 8px 2px; color: #3b2a20; text-align: left; }
   /* ===== 手紙（便箋風） ===== */
   .letter { position: relative; color: #3b2a20; border: 3px solid #3b2a20; border-radius: 8px;
             background-color: #fffdf2;
@@ -205,18 +197,10 @@
   <p class="promptText">3つのプレゼントBOX<br>全部開けてみて</p>
   <div class="boxes" id="boxes"></div>
   <div id="boxMsg">タップで開けられます</div>
-  <button class="btn" id="toMemories" style="display:none">思い出を見る</button>
+  <button class="btn" id="toLetter" style="display:none">お手紙を読む</button>
 </section>
 
-<!-- 5. MEMORIES -->
-<section class="screen" id="screenMemories">
-  <h1 class="logo" style="font-size:30px">MEMORIES</h1>
-  <p class="sub" id="memoriesSub">今年のきらめき</p>
-  <div class="gallery" id="gallery"></div>
-  <button class="btn" id="toLetter">お手紙を読む</button>
-</section>
-
-<!-- 6. 手紙 -->
+<!-- 5. 手紙 -->
 <section class="screen" id="screenLetter">
   <div class="letter">
     <h2 id="letterTitle">大好きなあなたへ</h2>
@@ -226,7 +210,7 @@
   <button class="btn" id="toCake">最後に願いごとを</button>
 </section>
 
-<!-- 7. MAKE A WISH ケーキ -->
+<!-- 6. MAKE A WISH ケーキ -->
 <section class="screen" id="screenCake">
   <h1 class="logo" style="font-size:30px">MAKE A WISH</h1>
   <p class="sub" style="margin-bottom:26px">ロウソクをタップして火を消してね</p>
@@ -284,14 +268,6 @@ const CONFIG = {
     "2つ目：あなたの笑顔を見ると、こっちまで元気になります。いつもありがとう。",
     "3つ目：最後は特大の「ありがとう」。開けてくれて、本当に嬉しいな。"
   ],
-  gallery: [
-    { scene: "tree", caption: "いつか一緒に見たいツリーの灯り" },
-    { scene: "snowman", caption: "雪の日は、なんだかワクワクするね" },
-    { scene: "reindeer", caption: "トナカイも大忙しの夜" },
-    { scene: "aurora", caption: "いつか見たいオーロラの空" },
-    { scene: "cocoa", caption: "寒い日は温かいものでほっとしよう" },
-    { scene: "house", caption: "灯りのともる小さな家" }
-  ],
   letterTitle: "",
   letterBody: "メリークリスマス。\n今年も本当にお疲れさまでした。\nうまくいった日も、そうじゃない日もあったと思うけど、頑張っている姿をちゃんと見ていました。\nだから今日は、少しでも笑顔になってほしくて、このプレゼントを用意しました。\n返事は気にしなくて大丈夫。開けてくれただけで嬉しいです。\n来年も、あなたに笑える日がたくさんありますように。",
   letterSign: "— サンタより"
@@ -332,7 +308,6 @@ function escapeHtml(text) {
 if (CONFIG.recipientName) {
   document.getElementById("stageSub").textContent = `${CONFIG.recipientName}への ひみつのプレゼント`;
   document.getElementById("askText").innerHTML = `${escapeHtml(CONFIG.recipientName)}にプレゼントを<br>用意しました`;
-  document.getElementById("memoriesSub").textContent = `${CONFIG.recipientName}と見たい景色`;
 }
 
 /* ===== 画面遷移 ===== */
@@ -469,30 +444,13 @@ GIFT_COLORS.forEach(([body, ribbon], i) => {
     boxMsg.textContent = CONFIG.boxMessages[i];
     confetti(28);
     if (openedCount === 3) {
-      boxMsg.textContent = "全部開けてくれてありがとう。次は思い出のページだよ。";
-      document.getElementById("toMemories").style.display = "block";
+      boxMsg.textContent = "全部開けてくれてありがとう。最後にお手紙があるよ。";
+      document.getElementById("toLetter").style.display = "block";
     }
   };
   boxesEl.appendChild(d);
 });
-document.getElementById("toMemories").onclick = () => go("screenMemories");
 
-/* ===== MEMORIES ギャラリー（SVGイラスト） ===== */
-const SCENES = {
-  tree: `<svg viewBox="0 0 200 150"><rect width="200" height="150" fill="#173a5e"/><circle cx="170" cy="24" r="12" fill="#fdf6d8"/><path d="M100 22 L128 66 L72 66 Z" fill="#2d6a4f"/><path d="M100 52 L138 104 L62 104 Z" fill="#2d6a4f"/><path d="M100 84 L146 132 L54 132 Z" fill="#2d6a4f"/><rect x="95" y="132" width="10" height="10" fill="#6b4226"/><circle cx="88" cy="80" r="4" fill="#e63946"/><circle cx="112" cy="96" r="4" fill="#ffd166"/><circle cx="96" cy="116" r="4" fill="#6ec3ff"/><path d="M100 8 l3 7 7 1 -5 5 1 8 -6 -4 -6 4 1 -8 -5 -5 7 -1z" fill="#ffe27a"/><rect y="140" width="200" height="10" fill="#eef4fb"/></svg>`,
-  snowman: `<svg viewBox="0 0 200 150"><rect width="200" height="150" fill="#7fb2d9"/><circle cx="100" cy="112" r="26" fill="#fff"/><circle cx="100" cy="70" r="19" fill="#fff"/><circle cx="94" cy="66" r="2.4" fill="#333"/><circle cx="106" cy="66" r="2.4" fill="#333"/><path d="M100 72 L118 76 L100 79 Z" fill="#fb8500"/><rect x="82" y="38" width="36" height="8" fill="#333"/><rect x="88" y="18" width="24" height="22" fill="#333"/><rect x="76" y="86" width="48" height="7" rx="3" fill="#d62828"/><rect y="136" width="200" height="14" fill="#ffffff"/></svg>`,
-  reindeer: `<svg viewBox="0 0 200 150"><rect width="200" height="150" fill="#1b2a52"/><circle cx="30" cy="26" r="3" fill="#fff"/><circle cx="70" cy="14" r="2" fill="#fff"/><circle cx="150" cy="30" r="2.4" fill="#fff"/><ellipse cx="100" cy="92" rx="42" ry="24" fill="#9c6644"/><circle cx="146" cy="66" r="17" fill="#b07a4f"/><path d="M138 52 q-12 -18 -22 -20 M152 52 q10 -20 22 -22" stroke="#7a4a21" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="160" cy="70" r="5" fill="#e63946"/><circle cx="140" cy="62" r="2.4" fill="#222"/><rect x="66" y="106" width="8" height="22" fill="#7a4a21"/><rect x="122" y="106" width="8" height="22" fill="#7a4a21"/><rect y="128" width="200" height="22" fill="#dbe9f7"/></svg>`,
-  aurora: `<svg viewBox="0 0 200 150"><rect width="200" height="150" fill="#0b1026"/><path d="M0 52 Q60 20 110 44 T200 34 V0 H0 Z" fill="#3ddc97" opacity=".55"/><path d="M0 66 Q70 34 130 58 T200 48 V10 H0 Z" fill="#6ec3ff" opacity=".4"/><path d="M0 80 Q80 52 140 72 T200 62 V26 H0 Z" fill="#c77dff" opacity=".3"/><circle cx="36" cy="20" r="1.8" fill="#fff"/><circle cx="90" cy="12" r="1.4" fill="#fff"/><circle cx="160" cy="18" r="1.8" fill="#fff"/><path d="M0 150 L40 108 L78 150 Z" fill="#12233d"/><path d="M60 150 L118 96 L176 150 Z" fill="#0e1c30"/><path d="M140 150 L178 112 L200 134 V150 Z" fill="#12233d"/><rect y="144" width="200" height="6" fill="#cfe3f5"/></svg>`,
-  cocoa: `<svg viewBox="0 0 200 150"><rect width="200" height="150" fill="#5b2333"/><rect x="52" y="52" width="84" height="62" rx="10" fill="#fff7ea"/><path d="M136 66 q26 6 0 34" stroke="#fff7ea" stroke-width="9" fill="none"/><ellipse cx="94" cy="56" rx="40" ry="7" fill="#7a4a21"/><circle cx="80" cy="54" r="5" fill="#ffffff"/><circle cx="102" cy="55" r="4" fill="#ffffff"/><path d="M66 30 q6 -10 0 -18 M94 32 q6 -10 0 -18 M120 30 q6 -10 0 -18" stroke="rgba(255,255,255,.6)" stroke-width="4" fill="none" stroke-linecap="round"/><rect y="122" width="200" height="28" fill="#3d1522"/></svg>`,
-  house: `<svg viewBox="0 0 200 150"><rect width="200" height="150" fill="#16294d"/><rect x="58" y="74" width="84" height="56" fill="#8a5a33"/><path d="M46 76 L100 40 L154 76 Z" fill="#d62828"/><rect x="92" y="102" width="16" height="28" fill="#5b3a1e"/><rect x="66" y="86" width="14" height="14" fill="#ffd166"/><rect x="120" y="86" width="14" height="14" fill="#ffd166"/><path d="M46 76 L100 40 L154 76" stroke="#ffffff" stroke-width="5" fill="none"/><rect y="130" width="200" height="20" fill="#e8f1fa"/><circle cx="30" cy="30" r="2" fill="#fff"/><circle cx="168" cy="22" r="2" fill="#fff"/></svg>`
-};
-const galleryEl = document.getElementById("gallery");
-CONFIG.gallery.forEach(g => {
-  const d = document.createElement("div");
-  d.className = "photo";
-  d.innerHTML = SCENES[g.scene] + `<p>${escapeHtml(g.caption)}</p>`;
-  galleryEl.appendChild(d);
-});
 document.getElementById("toLetter").onclick = () => go("screenLetter");
 
 /* ===== 手紙 ===== */
