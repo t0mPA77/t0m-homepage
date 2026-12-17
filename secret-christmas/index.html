@@ -471,15 +471,25 @@ function dodge() {
   const yesBtn = document.getElementById("yesBtn");
   yesBtn.style.transform = `scale(${1 + Math.min(0.45, dodgeCount * 0.015)})`;
   const rect = noBtn.getBoundingClientRect();
+  const yesRect = yesBtn.getBoundingClientRect();
   const margin = 12;
   const maxX = Math.max(margin, innerWidth - rect.width - margin);
   const maxY = Math.max(70, innerHeight - rect.height - 90);
+  let x = margin, y = 70;
+  for (let i = 0; i < 16; i++) {
+    x = margin + Math.random() * (maxX - margin);
+    y = 70 + Math.random() * (maxY - 70);
+    const overlapsYes = x < yesRect.right + 14 && x + rect.width > yesRect.left - 14 &&
+                        y < yesRect.bottom + 14 && y + rect.height > yesRect.top - 14;
+    if (!overlapsYes) break;
+  }
   noBtn.style.position = "fixed";
-  noBtn.style.left = (margin + Math.random() * (maxX - margin)) + "px";
-  noBtn.style.top = (70 + Math.random() * (maxY - 70)) + "px";
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
   noBtn.style.transform = `rotate(${Math.random() * 16 - 8}deg)`;
 }
 noBtn.addEventListener("pointerenter", dodge);
+noBtn.addEventListener("pointerdown", e => { e.preventDefault(); dodge(); });
 noBtn.addEventListener("touchstart", e => { e.preventDefault(); dodge(); }, { passive: false });
 noBtn.onclick = dodge;
 document.getElementById("yesBtn").onclick = () => go("screenBoxes");
