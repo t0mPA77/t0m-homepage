@@ -156,6 +156,8 @@ const ERR={unauthorized:"ログインの有効期限が切れました。もう�
   password_invalid:"パスワードは6文字以上にしてください。",name_invalid:"名前を入力してください。",
   already_set:"管理者パスワードはすでに設定されています。",admin_not_set:"管理者パスワードが未設定です。",
   title_invalid:"タイトルを入力してください。",youtube_invalid:"YouTubeのURLが正しくありません。",
+  invite_invalid:"招待コードが違います。",invite_not_set:"現在、申請を受け付けていません。",
+  invite_code_invalid:"招待コードは4文字以上にしてください。",
   not_found:"見つかりませんでした。"};
 async function rpc(fn,args){
   let r;
@@ -260,23 +262,29 @@ function authView(tab){
     body.addEventListener("keydown",e=>{if(e.key==="Enter")go()});
   }
   if(t==="apply"){
-    body.innerHTML=field("aname","名前（本名）",'placeholder="例：山田 太郎" autocomplete="name"')
+    if(!state.inviteSet){
+      body.innerHTML='<div class="notice"><b>現在、申請を受け付けていません</b>'
+        +'管理者が招待コードを設定すると、申請できるようになります。</div>';
+    }else{
+    body.innerHTML=field("ainvite","招待コード",'placeholder="部員だけに伝えられたコード" autocomplete="off"')
+      +field("aname","名前（本名）",'placeholder="例：山田 太郎" autocomplete="name"')
       +field("ainfo","学年・組／部活での役割",'placeholder="例：2年3組・マネージャー"',"任意")
       +field("apw","パスワード（自分で決める）",'type="password" autocomplete="new-password" placeholder="6文字以上"')
       +field("apw2","パスワード（確認）",'type="password" autocomplete="new-password"')
       +'<label class="f">ひとこと<span class="opt">任意</span>'
       +'<textarea id="amsg" placeholder="例：バレー部の山田です"></textarea></label>'
       +'<button class="btn primary wfull" id="doApply" data-label="申請する">申請する</button>'
-      +'<p class="hint" style="margin-top:12px">申請するとIDが自動で発行されます。管理者が承認すると、そのIDとパスワードでログインできます。</p>';
+      +'<p class="hint" style="margin-top:12px">招待コードは部員だけに伝えられた合言葉です。申請するとIDが自動で発行されます。管理者が承認すると、そのIDとパスワードでログインできます。</p>';
     document.getElementById("doApply").onclick=async()=>{
       const b=document.getElementById("doApply");msg("");
       const pw=document.getElementById("apw").value;
+      if(!val("ainvite"))return msg("招待コードを入力してください。");
       if(!val("aname"))return msg("名前を入力してください。");
       if(pw.length<6)return msg("パスワードは6文字以上にしてください。");
       if(pw!==document.getElementById("apw2").value)return msg("確認用パスワードが一致しません。");
       busy(b,true);
       try{const r=await rpc("bt_apply",{p_name:val("aname"),p_info:val("ainfo"),
-          p_password:pw,p_message:val("amsg")});
+          p_password:pw,p_message:val("amsg"),p_invite_code:val("ainvite")});
         body.innerHTML='<div class="ok">申請を受け付けました。あなたのIDはこちらです。</div>'
           +'<div class="idbig">'+esc(r.login_id)+"</div>"
           +'<button class="btn line wfull" id="copyId">IDをコピー</button>'
@@ -288,6 +296,7 @@ function authView(tab){
           catch(_){ev.target.textContent=r.login_id}};
         document.getElementById("toStatus").onclick=()=>authView("status");
       }catch(e){msg(esc(e.message));busy(b,false)}};
+    }
   }
   if(t==="status"){
     body.innerHTML=field("sid","ID",'placeholder="ML-XXXXXX" autocapitalize="characters"')
@@ -620,8 +629,13 @@ async function renderAdmin(tab){
     +'<div class="tabs">'
     +[["members","申請・メンバー"],["upload","動画アップロード"],["videos","動画一覧"],["settings","設定"]]
       .map(x=>'<button class="tab'+(tab===x[0]?" on":"")+'" data-atab="'+x[0]+'">'+x[1]+"</button>").join("")
-    +'</div><div id="adminBody"><p class="empty">読み込み中…</p></div>';
+    +'</div>'
+    +(state.inviteSet?"":'<div class="notice" style="margin-bottom:16px"><b>次に招待コードを設定してください</b>'
+      +'招待コードが未設定の間、アカウント申請は受け付けられません。部員だけに伝える合言葉を決めてください。'
+      +'<div style="margin-top:10px"><button class="btn red" id="goInvite">招待コードを設定する</button></div></div>')
+    +'<div id="adminBody"><p class="empty">読み込み中…</p></div>';
   app.querySelectorAll("[data-atab]").forEach(b=>b.onclick=()=>renderAdmin(b.dataset.atab));
+  const gi=document.getElementById("goInvite");if(gi)gi.onclick=()=>renderAdmin("settings");
   const body=document.getElementById("adminBody");
   try{
     if(tab==="members")await adminMembers(body);
@@ -651,7 +665,7 @@ async function adminMembers(body){
       +'<td><div class="row"><button class="btn small red" data-approve="'+m.id+'">承認する</button>'
       +'<button class="btn small line" data-reject="'+m.id+'">却下</button></div></td></tr>').join("")
     +"</table></div>"
-    :'<p class="meta">承認待ちの申請はありません。部員にこのページのURLを送って、アカウント申請してもらってください。</p>';
+    :'<p class="meta">承認待ちの申請はありません。部員にこのページのURLと招待コードを送って、アカウント申請してもらってください。</p>';
   h+="<h2 style='font-size:17px;margin-top:30px'>メンバー（承認済み "+approved.length+"人）</h2>";
   h+=approved.length?'<div class="tscroll"><table><tr><th>名前</th><th>ID</th><th>状態</th>'
     +"<th>申請日</th><th>承認日</th><th>最終ログイン</th><th>操作</th></tr>"
@@ -812,9 +826,16 @@ function adminSettings(body){
     +'<label class="f">新しいパスワード<input id="newPw" type="password" autocomplete="new-password" placeholder="6文字以上"></label>'
     +'<label class="f">新しいパスワード（確認）<input id="newPw2" type="password" autocomplete="new-password"></label>'
     +'<button class="btn primary" id="doChangePw">変更する</button>'
+    +"<h2 style='font-size:17px;margin-top:34px'>招待コード</h2>"
+    +'<p class="meta" id="inviteState">確認中…</p>'
+    +'<label class="f">新しい招待コード<input id="inviteCode" autocomplete="off" placeholder="4文字以上"></label>'
+    +'<label class="f">新しい招待コード（確認）<input id="inviteCode2" autocomplete="off"></label>'
+    +'<button class="btn primary" id="doSetInvite">招待コードを設定する</button>'
+    +'<p class="hint" style="margin-top:10px">招待コードはアカウント申請に必要です。部員だけに伝えてください。'
+    +"コード自体はここに表示されません。変更すると、古いコードでは申請できなくなります。</p>"
     +"<h2 style='font-size:17px;margin-top:34px'>部員への案内</h2>"
-    +'<p class="meta">このページのURLを部員に送り、「アカウント申請」から名前とパスワードを'
-    +"申請してもらってください。申請が来たら「申請・メンバー」で承認します。</p>"
+    +'<p class="meta">このページのURLと招待コードを部員だけに送り、「アカウント申請」から'
+    +"招待コード・名前・パスワードを申請してもらってください。申請が来たら「申請・メンバー」で承認します。</p>"
     +'<div class="row"><button class="btn line" id="copyUrl">このサイトのURLをコピー</button>'
     +'<button class="btn danger" id="adminLogout">管理者からログアウト</button></div></div>';
   const msg=(h,cls)=>{document.getElementById("setMsg").innerHTML=
@@ -827,6 +848,22 @@ function adminSettings(body){
     try{await rpc("bt_admin_change_password",{p_token:token(),
         p_current:document.getElementById("curPw").value,p_new:np});
       msg("管理者パスワードを変更しました。","ok");
+    }catch(e){msg(esc(e.message))}};
+  rpc("bt_status",{}).then(s=>{state.inviteSet=!!s.invite_set;
+    const el=document.getElementById("inviteState");
+    if(el)el.textContent=s.invite_set?"現在：設定済み（申請を受け付けています）"
+      :"現在：未設定（申請を受け付けていません）";}).catch(()=>{});
+  document.getElementById("doSetInvite").onclick=async()=>{msg("");
+    const code=document.getElementById("inviteCode").value.trim();
+    if(code.length<4)return msg("招待コードは4文字以上にしてください。");
+    if(code!==document.getElementById("inviteCode2").value.trim())
+      return msg("確認用の招待コードが一致しません。");
+    try{await rpc("bt_admin_set_invite_code",{p_token:token(),p_code:code});
+      state.inviteSet=true;
+      document.getElementById("inviteCode").value="";
+      document.getElementById("inviteCode2").value="";
+      document.getElementById("inviteState").textContent="現在：設定済み（申請を受け付けています）";
+      msg("招待コードを設定しました。部員だけに伝えてください。","ok");
     }catch(e){msg(esc(e.message))}};
   document.getElementById("copyUrl").onclick=async ev=>{
     const url=location.origin+location.pathname;
@@ -864,7 +901,7 @@ function render(){
 }
 window.addEventListener("hashchange",()=>{if(state.role)render()});
 (async function boot(){
-  try{const s=await rpc("bt_status",{});state.adminSet=!!s.admin_set}catch(_){}
+  try{const s=await rpc("bt_status",{});state.adminSet=!!s.admin_set;state.inviteSet=!!s.invite_set}catch(_){}
   const adminTok=localStorage.getItem("ml_admin_token");
   const memberTok=localStorage.getItem("ml_member_token");
   for(const [role,tok] of [["admin",adminTok],["member",memberTok]]){
